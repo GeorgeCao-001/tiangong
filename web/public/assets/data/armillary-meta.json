@@ -1,0 +1,340 @@
+{
+  "chapter": "03",
+  "title": "浑天 · THE ARMILLARY",
+  "title_cn": "浑天",
+  "title_en": "THE ARMILLARY",
+  "subtitle": "浑天仪 · 机械天文钟",
+  "tagline_cn": "黄铜与齿轮，把时间折叠成一只天球。",
+  "tagline_en": "Brass and gears fold time into a celestial sphere.",
+  "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) · OpenImageDenoise",
+  "samples": 72,
+  "adaptive_sampling": {
+    "threshold": 0.02,
+    "min_samples": 8
+  },
+  "sampling_note": "lean final: 72 spp + OpenImageDenoise, max_bounces 6 / diffuse 2 / glossy 3 / transmission 4 / volume 1, clamp indirect 3 (shared-CPU time guard) — 688.5 s at 2400×1600",
+  "resolution": [
+    2400,
+    1600
+  ],
+  "render_seconds": 688.5,
+  "render_seconds_breakdown": {
+    "hero": 688.5,
+    "detail": "crop from final hero raw (0 s path-trace; see details.method)",
+    "detail_mech": "crop from final hero raw (0 s path-trace; see details.method)",
+    "passes": 51.6,
+    "turntable_total": 546.5,
+    "turntable_per_frame": 11.39,
+    "build": 5.9
+  },
+  "details": {
+    "method": "1600×1200 detail plates cut from renders/raw/armillary-hero-raw.png (2400×1600, 72 spp) via scenes/armillary/make_details.py (Lanczos + unsharp) and finished with tools/post.py (bloom 0.12 @ threshold 0.68, vignette 0.14, grain 0.012)",
+    "sphere_crop_px": [
+      800,
+      170,
+      1920,
+      1010
+    ],
+    "mechanism_crop_px": [
+      940,
+      730,
+      2060,
+      1570
+    ],
+    "note": "Dedicated close-up cameras Camera_Detail (58 mm f/4) and Camera_DetailMech (62 mm f/4.5) remain in armillary.blend and can be rendered with --detail-final; the delivered plates are crops of the final hero raw to guarantee lighting continuity and to respect the shared-CPU time budget."
+  },
+  "object_count": 307,
+  "studio_object_count": 21,
+  "triangles": 294360,
+  "vertices": 159752,
+  "materials": [
+    "BlackMarble",
+    "BluedSteel",
+    "BluedSteel_Dark",
+    "Brass_Aged",
+    "Brass_Dark",
+    "Brass_Warm",
+    "Gold_Polished",
+    "Gold_Warm",
+    "Ivory",
+    "Obsidian",
+    "Ruby_Cabochon",
+    "Ruby_Core",
+    "Ruby_Gem",
+    "Silk_Red",
+    "Star_Cool",
+    "Star_Gold",
+    "Star_Ruby",
+    "Star_Warm"
+  ],
+  "material_count": 18,
+  "lights": 11,
+  "lens": "46 mm (hero, f/2.8) · 58 mm (Camera_Detail, f/4) · 62 mm (Camera_DetailMech, f/4.5) · 55 mm (turntable)",
+  "camera": {
+    "hero": {
+      "name": "Camera_Hero",
+      "loc": [
+        -3.98,
+        -7.78,
+        1.09
+      ],
+      "target": [
+        -0.4,
+        0.14,
+        1.84
+      ],
+      "lens_mm": 46.0,
+      "fstop": 2.8,
+      "sensor_mm": 36.0,
+      "focus_target": [
+        0.0,
+        0.0,
+        2.01
+      ]
+    },
+    "detail": {
+      "name": "Camera_Detail",
+      "loc": [
+        -2.15,
+        -3.15,
+        1.86
+      ],
+      "target": [
+        0.02,
+        0.0,
+        2.16
+      ],
+      "lens_mm": 58.0,
+      "fstop": 4.0
+    },
+    "detail_mech": {
+      "name": "Camera_DetailMech",
+      "loc": [
+        -1.55,
+        -2.55,
+        0.98
+      ],
+      "target": [
+        0.04,
+        -0.38,
+        0.46
+      ],
+      "lens_mm": 62.0,
+      "fstop": 4.5
+    },
+    "turntable": {
+      "name": "Camera_Turntable",
+      "loc": [
+        -1.6,
+        -7.5,
+        1.72
+      ],
+      "target": [
+        0.0,
+        0.0,
+        1.84
+      ],
+      "lens_mm": 55.0
+    }
+  },
+  "palette": {
+    "brass": "#C9A35C",
+    "gold": "#E8C27A",
+    "blued_steel": "#2E4A57",
+    "obsidian": "#121417",
+    "ruby": "#C2402A",
+    "ivory": "#E8E0CE",
+    "ink_top": "#0B1416",
+    "ink_bottom": "#050708",
+    "silk_red": "#7A1613",
+    "teal_rim": "#45CEE2"
+  },
+  "procedural_counts": {
+    "rings_total": 7,
+    "rings": [
+      "horizon (outer)",
+      "meridian",
+      "equator",
+      "ecliptic (23.5° tilt)",
+      "equinoctial colure",
+      "tropic of Cancer",
+      "tropic of Capricorn"
+    ],
+    "ticks": {
+      "horizon_outer": 360,
+      "horizon_top": 360,
+      "meridian_both_faces": 720,
+      "equator_outer_and_top": 720,
+      "ecliptic_half_degree": 720,
+      "tropics_and_colure": 720,
+      "dial_minute_track": 60,
+      "total_armillary_ticks": 3660
+    },
+    "zodiac_medallions_horizon": 12,
+    "zodiac_glyphs_ecliptic": 12,
+    "zodiac_order": [
+      "Aries",
+      "Taurus",
+      "Gemini",
+      "Cancer",
+      "Leo",
+      "Virgo",
+      "Libra",
+      "Scorpio",
+      "Sagittarius",
+      "Capricorn",
+      "Aquarius",
+      "Pisces"
+    ],
+    "gear_train": {
+      "barrel": 64,
+      "wheel_A": 48,
+      "pinion_B": 10,
+      "wheel_C": 36,
+      "pinion_D": 10,
+      "escape_E": 17,
+      "module_mm": 3.1,
+      "gear_centres": {
+        "barrel": [
+          -0.1095,
+          0.257
+        ],
+        "A": [
+          -0.2831,
+          0.257
+        ],
+        "BC": [
+          -0.2332,
+          0.3317
+        ],
+        "DE": [
+          -0.1714,
+          0.2961
+        ]
+      }
+    },
+    "gears": 6,
+    "gear_teeth_total": 185,
+    "gear_mesh_checks_ok": true,
+    "dial": {
+      "numerals": 12,
+      "ticks": 60,
+      "hands": "10:10"
+    },
+    "stars": 63,
+    "constellations": 6,
+    "constellation_lines": 35,
+    "ruby_facets": 128,
+    "finials": 2,
+    "cradle_arms": 4,
+    "pointers": 3,
+    "floating_objects": 8,
+    "tassel_strands": 74,
+    "ghost_astrolabe_ticks": 360,
+    "dust_motes": 82
+  },
+  "glb": {
+    "path": "models/armillary.glb",
+    "web_path": "web/public/assets/models/armillary.glb",
+    "bytes": 8604484,
+    "mb": 8.6,
+    "objects": 307,
+    "materials": [
+      "M_BlackMarble",
+      "M_BluedSteel",
+      "M_BluedSteelDark",
+      "M_Brass",
+      "M_BrassDark",
+      "M_BrassWarm",
+      "M_Glow",
+      "M_Gold",
+      "M_GoldWarm",
+      "M_Ivory",
+      "M_Obsidian",
+      "M_Ruby",
+      "M_RubyCabochon",
+      "M_SilkRed",
+      "M_StarCool",
+      "M_StarGold",
+      "M_StarRuby",
+      "M_StarWarm"
+    ],
+    "verified_in": "three.js r170 GLTFLoader (headless Chromium / WebGL2, Playwright)",
+    "screenshot": "scenes/armillary/glb_check.png"
+  },
+  "stl": {
+    "path": "models/armillary.stl",
+    "bytes": 14718084,
+    "mb": 14.72,
+    "binary": true
+  },
+  "turntable": {
+    "path": "video/armillary-turntable.mp4",
+    "web_path": "web/public/assets/video/armillary-turntable.mp4",
+    "poster": "video/armillary-turntable-poster.jpg",
+    "frames": 48,
+    "fps": 24,
+    "resolution": [
+      720,
+      720
+    ],
+    "spp": 12,
+    "duration_seconds": 2.0,
+    "loop": "360° seamless (48 frames at 24 fps; TurntablePivot rotates 7.5°/frame; frame 48 == frame 0)",
+    "codec": "H.264 High yuv420p, CRF 18, faststart, no audio"
+  },
+  "files": {
+    "hero": "renders/armillary-hero.png",
+    "hero_web": "web/public/assets/renders/armillary-hero.jpg",
+    "detail": "renders/armillary-detail.png",
+    "detail_web": "web/public/assets/renders/armillary-detail.jpg",
+    "mech_detail": "renders/armillary-mech-detail.png",
+    "mech_detail_web": "web/public/assets/renders/armillary-mech-detail.jpg",
+    "clay": "renders/armillary-clay.png",
+    "wire": "renders/armillary-wire.png",
+    "normal": "renders/armillary-normal.png",
+    "passes_web_dir": "web/public/assets/renders/armillary-{clay,wire,normal}.jpg",
+    "blend": "scenes/armillary/armillary.blend",
+    "glb": "models/armillary.glb",
+    "stl": "models/armillary.stl",
+    "turntable": "video/armillary-turntable.mp4",
+    "turntable_poster": "video/armillary-turntable-poster.jpg",
+    "present_in_repo": [
+      "renders/armillary-hero.png",
+      "renders/armillary-detail.png",
+      "renders/armillary-mech-detail.png",
+      "renders/armillary-clay.png",
+      "renders/armillary-wire.png",
+      "renders/armillary-normal.png",
+      "video/armillary-turntable.mp4",
+      "video/armillary-turntable-poster.jpg",
+      "web/public/assets/renders/armillary-hero.jpg",
+      "web/public/assets/renders/armillary-detail.jpg",
+      "web/public/assets/renders/armillary-mech-detail.jpg",
+      "web/public/assets/models/armillary.glb",
+      "web/public/assets/video/armillary-turntable.mp4"
+    ]
+  },
+  "credits": {
+    "concept": "TIANGONG · 天工 — Chapter 03",
+    "modeling_lighting_render": "procedural Blender Python (scenes/armillary/build_scene.py + geo/materials/parts_armillary/parts_pedestal/studio)",
+    "tools": "Blender 4.3.2, Cycles CPU, OpenImageDenoise, glTF 2.0, three.js r170, Playwright, FFmpeg 7.0, tools/post.py",
+    "fonts_in_relief": "DejaVu Sans (zodiac glyphs ♈–♓), DejaVu Serif / Serif Bold (Roman numerals, label)",
+    "seed": 20261215
+  },
+  "description_cn": "《浑天》是一件程序化生成的精密天文仪器：七重黄铜与烤蓝钢环轨（地平环、子午环、赤道环、倾角 23.5° 的黄道带、二分圈与南北回归线）、360 格刻度与十二宫徽记、六组真实星座（70 颗星、35 条金丝连线）环绕着中央的切面红宝石日精。黄道带上 720 道半度刻度，地平环外缘 360 格刻度与 12 枚蓝钢鎏金徽章，均由代码逐格生成。下方鞍座与四条 S 形托臂由旋木式立柱托起；黑曜石与墨纹黑大理石底座内嵌一组真实啮合的轮系——64 齿发条轮、48 齿主轮、10 齿小齿轮、36 齿轮、10 齿小齿轮与 17 齿擒纵轮（共 185 齿，3.1 mm 模数，齿谷相位经数值校验），配擒纵叉与红宝石瓦石；象牙色星盘表盘上，罗马数字、分钟刻度与指向 10:10 的蓝钢与黄金指针一应俱全。整套器物被置于墨青色的摄影棚虚空中：暖色主光自左上打下，青色轮廓光从右后勾边，红宝石自内发光，镜面黑地板给出真实倒影；身后一枚巨大的星盘环弧与刻度若隐若现，尘埃在体积雾中浮动，一枚朱红丝穗垂于底座一角。",
+  "description_en": "THE ARMILLARY is a procedurally engineered precision instrument: seven nested rings of aged brass and blued steel — a 360-tick horizon ring carrying twelve zodiac medallions, a graduated meridian, an equatorial ring, a blued ecliptic band tilted 23.5° with 720 half-degree divisions and gold zodiac glyphs, an equinoctial colure and the two golden tropic rings. Inside, a celestial globe of six real constellations (70 stars, 35 gold filaments) orbits a faceted ruby sunstone set in gold claws. A turned baluster column, four S-curved cradle arms and a saddle carry the sphere; the obsidian and veined black-marble pedestal houses a numerically meshed gear train — a 64-tooth barrel, 48-tooth wheel, 10-tooth pinion, 36-tooth wheel, 10-tooth pinion and 17-tooth club-tooth escape wheel (185 teeth, 3.1 mm module, tooth-and-valley phases verified) with pallet fork and ruby pallet stones — beside an ivory astrolabe dial with Roman numerals and gold and blued hands at 10:10. The object is staged in an ink-teal studio void: warm amber key from upper-left, cool teal rim from back-right, ruby core glow, a real mirror reflection on the black floor, a giant ghosted astrolabe limb with 360 engraved ticks behind, volumetric haze, drifting dust and a red silk tassel.",
+  "generated_at": "2026-12-15T12:35:04+0800",
+  "_normalized": {
+    "triangles": 294360,
+    "objects": 307,
+    "samples": 72,
+    "render_seconds": 688.5,
+    "resolution": [
+      2400,
+      1600
+    ],
+    "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) · OpenImageDenoise",
+    "materials": 18
+  }
+}

@@ -1,0 +1,18 @@
+/node_modules/
+/.venv/
+/.tools/
+/web/dist/
+/web/dist-qa/
+/web/tests/shots/
+
+# Raw top-level production assets (keep /web/public/assets/ for GitHub Pages)
+/scenes/
+/docs/
+/renders/
+/video/
+/models/
+
+__pycache__/
+*.pyc
+.DS_Store
+*.log

@@ -1,0 +1,22 @@
+{
+  "name": "tiangong-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TIANGONG — 天工 · 造物图志：程序化建模、渲染与交互展览",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "python3 -m http.server 4173 -d web/dist --bind 127.0.0.1",
+    "shot": "node tools/shoot.mjs",
+    "start": "python3 -m http.server 4173 -d web/dist --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0",
+    "vite": "^6.0.0"
+  }
+}

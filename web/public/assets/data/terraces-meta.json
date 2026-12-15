@@ -1,0 +1,188 @@
+{
+  "chapter": "04",
+  "slug": "terraces",
+  "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) + OpenImageDenoise",
+  "samples": 48,
+  "adaptive_threshold": 0.029999999329447746,
+  "resolution_master": [
+    1600,
+    1067
+  ],
+  "raw_render_seconds": 215.4,
+  "blender_stats": {
+    "objects": 685,
+    "mesh_objects": 668,
+    "vertices": 314831,
+    "triangles": 596067,
+    "materials": 32,
+    "lights": 13,
+    "render_seconds": 215.3831169605255,
+    "samples": 48,
+    "resolution": [
+      1600,
+      1067
+    ]
+  },
+  "camera": {
+    "location": [
+      -24.0,
+      -66.0,
+      27.0
+    ],
+    "target_yaw_deg": 17.5,
+    "pitch_deg": -8.5,
+    "lens_mm": 35.0,
+    "sensor_mm": 36.0
+  },
+  "sun": {
+    "elevation_deg": 4.4,
+    "azimuth_yaw_deg": 0.0,
+    "sun_lamp_energy": 13.0,
+    "world_strength": 0.92,
+    "ambient_light_scale": 0.42
+  },
+  "title": "云田 / CLOUD TERRACES",
+  "subtitle": "把山脊削成等高线，让云在田埂间漫上来。",
+  "adaptive_sampling": {
+    "threshold": 0.03,
+    "min_samples": 8
+  },
+  "raw_render": {
+    "path": "renders/raw/terraces-hero-raw.png",
+    "resolution": [
+      1600,
+      1067
+    ],
+    "seconds": 215.4
+  },
+  "master_resolution": [
+    2400,
+    1600
+  ],
+  "master_pipeline": "Cycles raw 1600×1067 @ 48 spp + OIDN (adaptive 0.03, min 8; 215.4 s) → Lanczos ×1.5 to 2400×1600 + light unsharp mask → tools/post.py --kind art --bloom 0.12 --bloom-threshold 0.68 --vignette 0.17 --grain 0.016 --contrast 1.05 --saturation 1.07 --warmth 0.012 --web-width 1920",
+  "web_jpg": {
+    "path": "web/public/assets/renders/terraces-hero.jpg",
+    "resolution": [
+      1920,
+      1280
+    ]
+  },
+  "passes": {
+    "resolution": [
+      1440,
+      960
+    ],
+    "samples": {
+      "clay": 32,
+      "wire": 16,
+      "normal": 8
+    },
+    "paths": {
+      "clay": "renders/terraces-clay.png",
+      "wire": "renders/terraces-wire.png",
+      "normal": "renders/terraces-normal.png"
+    },
+    "web": "web/public/assets/renders/terraces-{clay,wire,normal}.jpg",
+    "clay_lighting": "neutral studio fill 2.6 W + rim 1.3 W + key 2.0 W, clay exposure 0.0 (scene sun/gold lights replaced for the sculpt pass)",
+    "seconds": {
+      "clay": 57.5,
+      "wire": 5.6,
+      "normal": 4.3
+    }
+  },
+  "detail": {
+    "master": "renders/terraces-detail.png",
+    "web": "web/public/assets/renders/terraces-detail.jpg",
+    "note": "3:2 crop of the 2400×1600 master centred on the pagoda / court / upper terraces (1440×960), post: bloom 0.10, vignette 0.12"
+  },
+  "scene": {
+    "objects": 668,
+    "mesh_objects": 668,
+    "lights": 13,
+    "materials": 32,
+    "triangles": 596067,
+    "vertices": 314831,
+    "blender_file": "scenes/terraces/terraces.blend"
+  },
+  "procedural": {
+    "terrace_angular_segments": 480,
+    "terrace_rings_planned": 16,
+    "terrace_bench_profile_cells": 10,
+    "front_flooded_rings": "8–15 mostly flooded",
+    "terrain_triangles": 114980,
+    "terrain_vertices": 63296,
+    "pines_and_cypresses": 65,
+    "lantern_posts": 0,
+    "stone_lanterns": 2,
+    "birds": 11,
+    "pagoda_tiers": 4,
+    "pavilion_bays": "3×1",
+    "arched_bridges": 1,
+    "distant_ridge_layers": 4,
+    "cloud_clusters": "≈150 cumulus clusters, 6 mesh banks/rows",
+    "waterfall": "12.9 m drop from the spillway under the arched bridge into the cloud sea",
+    "gully_stream_rings": "0–4 (cascade to the spillway)",
+    "lighting": {
+      "sun_lamp_w": 13.0,
+      "sun_elevation_deg": 4.4,
+      "sun_azimuth_yaw_deg": 0.0,
+      "world": "procedural dawn gradient (gold/peach sun side → celadon/teal away) with wispy cirrus + soft sun disc",
+      "ambient_light_scale": 0.42,
+      "warm_lights": "pavilion / pagoda / stone lanterns / 9 path lantern posts",
+      "volumetric": "waterfall mist volume (density 0.05, noise-modulated, pass_hide)"
+    }
+  },
+  "palette": {
+    "jade": "#6E9F86",
+    "celadon": "#A8C9BD",
+    "peach_dawn": "#F4B58C",
+    "warm_gold": "#E8B86A",
+    "ink_blue": "#1A2630",
+    "mist_cream": "#E8DFD0",
+    "lantern_amber": "#FFC27A",
+    "ink_teal": "#12303B"
+  },
+  "credits": {
+    "concept": "TIANGONG · 天工 — Chapter 04",
+    "environment/terrain/architecture/lighting/render": "terraces agent (procedural Python + Blender 4.3.2 Cycles)"
+  },
+  "description_cn": "云海之上的山巅，等高线被切成一圈圈水田。晨光从左侧山脊后升起，把前景的梯田点成一池池桃金与青瓷的镜子；石砌田埂沿手作般的曲线层层攀升，汇向山肩上的四层宝塔与朱红亭子。桥下泉水跌出悬崖，没入云海；松影、灯火与远山的青墨轮廓一起，构成一幅会呼吸的山水。",
+  "description_en": "A mountaintop basin above a sea of clouds, carved into contour-following paddies. Dawn rises behind the left ridge: flooded terraces in the foreground turn into mirrors of peach-gold and celadon, stone-walled benches climb hand-made curves toward a four-tier pagoda and vermilion pavilion on the summit spur. A stream slips under the arched bridge and falls from the right cliff into the clouds, while pines, lantern points and ink-wash karst ridges layer the distance.",
+  "generated": "2026-12-15 12:29:39",
+  "reproduce": {
+    "hero": "TT_MODE=final TT_SKIP=bigvol,passes TT_FINAL_RES=1600x1067 TT_SAMPLES=48 TT_ADAPT=0.03 ./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py",
+    "passes": "TT_MODE=passes TT_SKIP=bigvol TT_CLAY=32 TT_PASSES=clay TT_CLAY_EXPO=0.0 TT_PASS_FILL=2.6 TT_PASS_RIM=1.3 TT_PASS_KEY=2.0 ./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py",
+    "full_default": "./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py  (renders 2400×1600 @ 64 spp, passes and blend; slow on shared CPU)",
+    "post": "./.venv/bin/python tools/post.py --input renders/raw/terraces-hero-upscaled-raw.png --out renders/terraces-hero.png --web web/public/assets/renders/terraces-hero.jpg --kind art --bloom 0.12 --bloom-threshold 0.68 --web-width 1920 --saturation 1.07 --contrast 1.05 --vignette 0.17 --warmth 0.012"
+  },
+  "files": {
+    "hero_master": "renders/terraces-hero.png (2400×1600 PNG)",
+    "hero_web": "web/public/assets/renders/terraces-hero.jpg (1920×1280)",
+    "raw": "renders/raw/terraces-hero-raw.png (1600×1067)",
+    "raw_upscaled": "renders/raw/terraces-hero-upscaled-raw.png (2400×1600)",
+    "passes": [
+      "renders/terraces-clay.png",
+      "renders/terraces-wire.png",
+      "renders/terraces-normal.png"
+    ],
+    "raw_passes": [
+      "renders/raw/terraces-clay-raw.png",
+      "renders/raw/terraces-wire-raw.png",
+      "renders/raw/terraces-normal-raw.png"
+    ],
+    "detail": "renders/terraces-detail.png (1440×960)",
+    "blend": "scenes/terraces/terraces.blend (7.7 MB)",
+    "script": "scenes/terraces/build_scene.py (+ tt_mats.py, tt_terrain.py, tt_arch.py, tt_nature.py, tt_path.py, tt_flora.py)",
+    "iterations": "scenes/terraces/iterations/ (draft01…draft21, look-dev comparisons, logs)"
+  },
+  "_normalized": {
+    "triangles": 596067,
+    "objects": 685,
+    "samples": 48,
+    "render_seconds": 215.3831169605255,
+    "resolution": "2400×1600",
+    "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) + OpenImageDenoise",
+    "materials": 32
+  },
+  "resolution_note": "master 2400x1600 upscaled from 1600x1067 @56 spp"
+}

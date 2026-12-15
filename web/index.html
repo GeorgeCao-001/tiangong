@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>天工 · 造物图志 — ATLAS OF PROCEDURAL WORLDS</title>
+  <meta name="description" content="天工 · 造物图志是一场程序化的三维展览：四件作品，四种造物方法——悬星台、晶生、浑天、云田。以代码为刻刀，以光为颜料。">
+  <meta name="theme-color" content="#0B0A09">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="天工 · 造物图志 — ATLAS OF PROCEDURAL WORLDS">
+  <meta property="og:description" content="四件作品，从四组方程、几段程序与一束束被追踪的光线中生长出来。以代码为刻刀，以光为颜料。">
+  <meta property="og:image" content="./assets/ui/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/tiangong-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js', 'is-loading');
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced-motion'); } catch (e) {}
+  </script>
+  <noscript>
+    <style>
+      .preloader, .grain, .vignette { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      html.is-loading, html.is-loading body { overflow: auto !important; height: auto !important; }
+      .hero__content, .hero__rail { opacity: 1 !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主内容 <em>SKIP TO CONTENT</em></a>
+
+  <!-- ═══════════════════════════ PRELOADER ═══════════════════════════ -->
+  <div class="preloader" id="preloader" role="status" aria-label="正在布置展厅">
+    <div class="preloader__curtain">
+      <div class="preloader__inner">
+        <div class="preloader__center">
+          <span class="seal seal--md" aria-hidden="true"><span>天</span><span>工</span></span>
+          <div class="preloader__title" aria-hidden="true"><span>天</span><span>工</span></div>
+          <p class="preloader__latin">TIANGONG</p>
+          <p class="preloader__sub"><span>造物图志</span><i>ATLAS OF PROCEDURAL WORLDS</i></p>
+        </div>
+        <div class="preloader__foot">
+          <span class="preloader__label">正在布置展厅 <em>PREPARING THE GALLERY</em></span>
+          <span class="preloader__count mono"><b id="preloader-num">000</b><i>/ 100</i></span>
+        </div>
+        <div class="preloader__bar" role="progressbar" aria-label="载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="preloader-fill"></span></div>
+      </div>
+    </div>
+    <div class="preloader__veil" aria-hidden="true"></div>
+  </div>
+
+  <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#hero" aria-label="天工 TIANGONG — 返回卷首">
+      <span class="brand__seal seal" aria-hidden="true"><span>天</span><span>工</span></span>
+      <span class="brand__text">
+        <span class="brand__name">TIANGONG</span>
+        <span class="brand__sub">造物图志 · ATLAS</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="章节导航">
+      <a href="#prologue" data-nav="prologue"><i>00</i><span>序</span></a>
+      <a href="#observatory" data-nav="observatory"><i>01</i><span>悬星台</span></a>
+      <a href="#chrysalis" data-nav="chrysalis"><i>02</i><span>晶生</span></a>
+      <a href="#armillary" data-nav="armillary"><i>03</i><span>浑天</span></a>
+      <a href="#terraces" data-nav="terraces"><i>04</i><span>云田</span></a>
+      <a href="#atelier" data-nav="atelier"><i>05</i><span>工坊</span></a>
+      <a href="#film" data-nav="film"><i>06</i><span>影像</span></a>
+      <a href="#epilogue" data-nav="epilogue"><i>07</i><span>终章</span></a>
+    </nav>
+    <div class="header__meta">
+      <span class="header__edition">VOL. I — MMXXVI</span>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle__label" data-menu-label>目录</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <!-- ═══════════════════════════ MOBILE MENU ═══════════════════════════ -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__inner">
+      <p class="mobile-menu__kicker mono">目录 <em>INDEX — VOL. I</em></p>
+      <nav class="mobile-menu__nav" aria-label="移动端章节导航">
+        <a href="#prologue" data-menu-link><i>00</i><span>序</span><em>PROLOGUE</em></a>
+        <a href="#observatory" data-menu-link><i>01</i><span>悬星台</span><em>THE HANGING OBSERVATORY</em></a>
+        <a href="#chrysalis" data-menu-link><i>02</i><span>晶生</span><em>CHRYSALIS</em></a>
+        <a href="#armillary" data-menu-link><i>03</i><span>浑天</span><em>THE ARMILLARY</em></a>
+        <a href="#terraces" data-menu-link><i>04</i><span>云田</span><em>CLOUD TERRACES</em></a>
+        <a href="#atelier" data-menu-link><i>05</i><span>工坊</span><em>THE ATELIER</em></a>
+        <a href="#film" data-menu-link><i>06</i><span>影像</span><em>FILM</em></a>
+        <a href="#epilogue" data-menu-link><i>07</i><span>终章</span><em>EPILOGUE</em></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <span class="seal seal--sm" aria-hidden="true"><span>天</span><span>工</span></span>
+        <p>以代码为刻刀，以光为颜料。<em>CODE AS CHISEL. LIGHT AS PIGMENT.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+    <section class="hero" id="hero" data-section="hero" aria-label="卷首 — 天工">
+      <div class="hero__stage">
+        <canvas id="crystal-hero" class="hero__canvas" role="img" aria-label="晶生：实时 SDF 光线步进晶体，可拖拽转动"></canvas>
+        <div class="hero__fallback" data-plate>
+          <div class="hero__fallback-art" aria-hidden="true"></div>
+          <img data-asset="renders/crystal-hero.jpg" data-lazy-fallback alt="晶生：由有符号距离场折叠而出的发光晶体种子，静帧图版" loading="eager" decoding="async" hidden>
+          <p class="hero__fallback-note"><span>静帧 <em>STILL</em></span><i></i><span>实时渲染默认关闭 <em>LIVE RENDER OFF</em></span></p>
+        </div>
+        <div class="hero__igniting" aria-hidden="true">
+          <span class="ignite-spinner"></span>
+          <span class="ignite-text">正在点亮晶体 <em>IGNITING THE CRYSTAL</em></span>
+        </div>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <span class="hero__tick hero__tick--tl" aria-hidden="true"></span>
+      <span class="hero__tick hero__tick--tr" aria-hidden="true"></span>
+      <span class="hero__tick hero__tick--bl" aria-hidden="true"></span>
+      <span class="hero__tick hero__tick--br" aria-hidden="true"></span>
+
+      <div class="hero__content container">
+        <div class="hero__top">
+          <p class="hero__eyebrow"><span>卷首</span><i>OVERTURE</i><span class="rule" aria-hidden="true"></span><span>实时图版 LIVE PLATE — 00</span></p>
+          <div class="live-badge" id="live-badge">
+            <span class="live-badge__dot" aria-hidden="true"></span>
+            <div class="live-badge__body">
+              <span class="live-badge__live"><strong>实时 · REAL-TIME</strong><span>SDF RAYMARCH</span><em>GLSL ES 3.0 / WEBGL2</em></span>
+              <span class="live-badge__still"><strong>静帧 · STILL</strong><span>实时渲染默认关闭</span><em>LIVE RENDER OFF — OPT-IN</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__main">
+          <h1 class="hero__title" aria-label="天工">
+            <span class="ch"><span class="ch__in">天</span></span><span class="ch"><span class="ch__in">工</span></span>
+          </h1>
+          <div class="hero__aside">
+            <p class="hero__latin">TIANGONG</p>
+            <p class="hero__sub"><span>造物图志</span><i>ATLAS OF PROCEDURAL WORLDS</i></p>
+            <p class="hero__tagline">以代码为刻刀，以光为颜料。</p>
+            <p class="hero__tagline-en"><em>Code as chisel. Light as pigment.</em></p>
+          </div>
+        </div>
+
+        <div class="hero__foot">
+          <p class="hero__hint"><span class="hint-gem" aria-hidden="true"></span>在晶体上拖拽 · 转动这一枚种子 <em>DRAG THE SPECIMEN</em></p>
+          <p class="hero__seed"><span>SEED 0007</span><i>·</i><span>CHRYSALIS</span></p>
+          <a class="hero__scroll" href="#prologue"><span>向下卷动</span><em>SCROLL</em><i class="scroll-line" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="hero__rail" aria-hidden="true"><span>以代码为刻刀</span><i></i><span>以光为颜料</span></div>
+    </section>
+
+    <!-- ═══════════════════════════ MARQUEE ═══════════════════════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="mq mq--cn">以代码为刻刀</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Code as chisel</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">以光为颜料</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Light as pigment</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">悬星台</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Chrysalis</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">浑天</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Cloud Terraces</span><i class="mq-sep"></i>
+        </div>
+        <div class="marquee__group">
+          <span class="mq mq--cn">以代码为刻刀</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Code as chisel</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">以光为颜料</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Light as pigment</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">悬星台</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Chrysalis</span><i class="mq-sep"></i>
+          <span class="mq mq--cn">浑天</span><i class="mq-sep"></i>
+          <span class="mq mq--en">Cloud Terraces</span><i class="mq-sep"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════ PROLOGUE ═══════════════════════════ -->
+    <section class="prologue" id="prologue" data-section="prologue" aria-label="序 — 卷首语">
+      <div class="container">
+        <div class="prologue__grid">
+          <aside class="prologue__side">
+            <p class="eyebrow reveal"><i>00</i><span>序</span><em>PROLOGUE</em></p>
+            <div class="ornament reveal" aria-hidden="true"><span></span><i></i><span></span></div>
+            <p class="side-note reveal">阅读方式<em>Leaf through slowly, or enter any chapter from the index.</em></p>
+            <p class="vertical-label" aria-hidden="true">天工 · 造物图志 · 第一卷</p>
+          </aside>
+
+          <div class="prologue__main">
+            <p class="kicker reveal"><span>卷首语</span><i>AN OVERTURE IN FOUR MOVEMENTS</i></p>
+            <h2 class="prologue__statement reveal">这里没有真实的泥土，<br>也没有真实的风景。</h2>
+            <p class="prologue__lead reveal">四件作品，从四组方程、几段程序与一束束被追踪的光线中生长出来。我们让<em>数学</em>负责形体，让<em>物理</em>负责光，让<em>机器</em>负责耐心。</p>
+            <p class="prologue__en reveal"><em>There is no real soil here, and no real landscape. Four works grow out of four sets of equations, a few fragments of code, and beams of traced light. We let mathematics shape the form, physics govern the light, and the machine keep patience.</em></p>
+            <div class="prologue__body reveal">
+              <p>天工不是一次性的渲染，而是一本可以翻阅的图录：每一章都保留了它的白模、线框与法线，每一件实时作品都在你的浏览器里运行，每一个模型都可以被下载、拆开、重跑。</p>
+              <p class="mono-note">TIANGONG is not a one-off render. It is an atlas you can leaf through — every chapter keeps its clay, wire and normal passes; every live piece runs in your browser; every model can be downloaded, taken apart and rebuilt.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prologue__stats" role="list" aria-label="展览数据">
+          <div class="stat reveal" role="listitem">
+            <span class="stat__num" data-counter="4" data-pad="2">04</span>
+            <span class="stat__label">世界<em>WORLDS</em></span>
+          </div>
+          <div class="stat reveal" role="listitem">
+            <span class="stat__num" data-stat="triangles">—</span>
+            <span class="stat__label">三角面<em>TRIANGLES · ALL FOUR WORKS</em></span>
+          </div>
+          <div class="stat reveal" role="listitem">
+            <span class="stat__num" data-counter="2" data-pad="2">02</span>
+            <span class="stat__label">实时程序<em>REAL-TIME PROGRAMS</em></span>
+          </div>
+          <div class="stat reveal" role="listitem">
+            <span class="stat__num" data-stat="renderTime">—</span>
+            <span class="stat__label">累计用时<em>CUMULATIVE RENDER &amp; CAPTURE TIME</em></span>
+          </div>
+        </div>
+
+        <div class="prologue__index">
+          <div class="index-head reveal">
+            <p class="eyebrow"><i>目录</i><span>CONTENTS</span></p>
+            <p class="index-head__note mono">VOL. I — FOUR WORKS, FOUR METHODS</p>
+          </div>
+          <a class="index-row reveal" href="#observatory" style="--row-accent:#F2B36B">
+            <span class="index-row__no">01</span>
+            <span class="index-row__title">悬星台</span>
+            <span class="index-row__en"><em>The Hanging Observatory</em></span>
+            <span class="index-row__medium">程序化建筑 · 路径追踪</span>
+            <span class="index-row__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="index-row reveal" href="#chrysalis" style="--row-accent:#8FE3DA">
+            <span class="index-row__no">02</span>
+            <span class="index-row__title">晶生</span>
+            <span class="index-row__en"><em>Chrysalis</em></span>
+            <span class="index-row__medium">有机距离场 · 实时光线步进</span>
+            <span class="index-row__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="index-row reveal" href="#armillary" style="--row-accent:#C9A35C">
+            <span class="index-row__no">03</span>
+            <span class="index-row__title">浑天</span>
+            <span class="index-row__en"><em>The Armillary</em></span>
+            <span class="index-row__medium">精细硬表面 · 实时 PBR 检视</span>
+            <span class="index-row__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="index-row reveal" href="#terraces" style="--row-accent:#A8C9BD">
+            <span class="index-row__no">04</span>
+            <span class="index-row__title">云田</span>
+            <span class="index-row__en"><em>Cloud Terraces</em></span>
+            <span class="index-row__medium">程序化地形 · 体积晨光</span>
+            <span class="index-row__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHAPTER 01 · 悬星台 ═══════════════════════════ -->
+    <section class="chapter chapter--obs" id="observatory" data-section="observatory" data-accent="obs" aria-label="第一章 — 悬星台">
+      <article class="cover cover--obs">
+        <div class="cover__media plate" data-plate>
+          <div class="plate__fallback cover__ph" aria-hidden="true">
+            <span class="plate__ph-num">01</span>
+            <span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span>
+          </div>
+          <img class="cover__img" data-asset="renders/obs-hero.jpg" alt="悬星台：云海之上的程序化观星台，石拱回廊、铜绿穹顶、黄铜望远镜与环轨被晨光点亮" loading="lazy" decoding="async" hidden>
+          <div class="cover__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="cover__ghost reveal" aria-hidden="true">01</div>
+        <div class="cover__inner container">
+          <header class="cover__top">
+            <p class="eyebrow eyebrow--light reveal"><i>第一章</i><span>CHAPTER 01</span></p>
+            <p class="cover__medium reveal">程序化建筑 · 路径追踪 <em>PROCEDURAL ARCHITECTURE · CYCLES PATH TRACING</em></p>
+          </header>
+          <div class="cover__title-wrap">
+            <h2 class="cover__title reveal">悬星台</h2>
+            <p class="cover__title-en reveal">The Hanging Observatory</p>
+          </div>
+          <div class="cover__bottom">
+            <div class="cover__tag-wrap">
+              <p class="cover__tagline reveal">在云海之上，为星辰造一座居所。</p>
+              <p class="cover__tagline-en reveal"><em>Above the sea of clouds, a dwelling built for the stars.</em></p>
+            </div>
+            <dl class="cover__facts reveal">
+              <div><dt>媒介 <em>MEDIUM</em></dt><dd>Cycles 路径追踪</dd></div>
+              <div><dt>画幅 <em>PLATE</em></dt><dd data-meta="obs.resolution" data-format="res">2400 × 1600</dd></div>
+              <div><dt>编号 <em>NO.</em></dt><dd>PLATE 01 — BEAUTY</dd></div>
+            </dl>
+          </div>
+        </div>
+        <span class="cover__vertical" aria-hidden="true">悬星台 · 云海之上 · 为星辰造一座居所</span>
+      </article>
+
+      <div class="obs__editorial container">
+        <div class="obs__copy">
+          <p class="eyebrow reveal"><i>图版 01</i><span>THE FIRST WORLD</span></p>
+          <p class="chapter-tagline reveal">在云海之上，<br>为星辰造一座居所。</p>
+          <p class="chapter-tagline-en reveal"><em>Above the sea of clouds, a dwelling built for the stars.</em></p>
+          <div class="prose reveal">
+            <p>石拱、铜绿穹顶、黄铜望远镜与环轨；程序化搭建的建筑，被一束真实的晨光点亮。浮空岛悬在云海之上，潮气在砂岩上留下铜绿的痕迹，月光与灯笼交替看守长夜。</p>
+            <p>整座观星台由 Python 脚本在 Blender 中从零搭建：没有一件现成的模型，拱券的每一道砖缝、穹顶的每一片铜瓦，都是参数与随机种子的结果。随后，Cycles 用一束束被追踪的光线，把这些参数变成可以被看见的清晨。</p>
+            <p class="prose__en"><em>Stone arcades, a verdigris dome, a brass telescope and orbital rings — a procedurally assembled observatory woken by a single real dawn. The floating island hangs above a sea of clouds; moisture leaves patina on sandstone; lanterns and moonlight take turns keeping watch.</em></p>
+          </div>
+          <dl class="specs reveal" aria-label="悬星台制作数据">
+            <div class="spec"><dt>三角面 <em>TRIANGLES</em></dt><dd data-meta="obs.triangles" data-format="int">—</dd></div>
+            <div class="spec"><dt>对象 <em>OBJECTS</em></dt><dd data-meta="obs.objects" data-format="int">—</dd></div>
+            <div class="spec"><dt>采样 <em>SAMPLES</em></dt><dd data-meta="obs.samples" data-format="spp">—</dd></div>
+            <div class="spec"><dt>渲染用时 <em>RENDER TIME</em></dt><dd data-meta="obs.render_seconds" data-format="duration">—</dd></div>
+            <div class="spec"><dt>画幅 <em>RESOLUTION</em></dt><dd data-meta="obs.resolution" data-format="res">2400 × 1600</dd></div>
+            <div class="spec"><dt>渲染器 <em>RENDERER</em></dt><dd data-meta="obs.renderer" data-format="renderer">Blender 4.3 · Cycles</dd></div>
+          </dl>
+          <div class="notes reveal">
+            <p class="panel-label mono">图版注记 <em>PLATE NOTES</em></p>
+            <ul class="notes__list" role="list">
+              <li><i>A</i><span>石拱回廊</span><em>STONE ARCADE</em></li>
+              <li><i>B</i><span>铜绿穹顶</span><em>VERDIGRIS DOME</em></li>
+              <li><i>C</i><span>黄铜望远镜与环轨</span><em>BRASS TELESCOPE &amp; ORBITAL RINGS</em></li>
+              <li><i>D</i><span>云海与悬瀑</span><em>SEA OF CLOUDS &amp; HANGING FALLS</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="obs__viewer">
+          <div class="pass" data-pass-group="obs">
+            <div class="pass__bar">
+              <span class="pass__label mono">图版检视 <em>PLATE INSPECTOR</em></span>
+              <div class="pass__tabs" role="tablist" aria-label="悬星台渲染通道" data-pass-tabs>
+                <button type="button" class="pass-tab" role="tab" aria-selected="false" data-pass-btn="hero"><i>01</i><span>成片</span><em>BEAUTY</em></button>
+                <button type="button" class="pass-tab" role="tab" aria-selected="false" data-pass-btn="clay"><i>02</i><span>白模</span><em>CLAY</em></button>
+                <button type="button" class="pass-tab" role="tab" aria-selected="false" data-pass-btn="wire"><i>03</i><span>线框</span><em>WIRE</em></button>
+                <button type="button" class="pass-tab" role="tab" aria-selected="false" data-pass-btn="normal"><i>04</i><span>法线</span><em>NORMAL</em></button>
+              </div>
+            </div>
+            <div class="pass__frame">
+              <div class="pass-frame" data-pass="hero" data-plate data-title="成片 · BEAUTY" data-desc="Cycles 路径追踪 · 晨光、云雾与材质的最终合成">
+                <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                <img data-asset="renders/obs-hero.jpg" alt="悬星台成片通道：晨光中的浮空观星台" loading="lazy" decoding="async" hidden>
+              </div>
+              <div class="pass-frame" data-pass="clay" data-plate data-title="白模 · CLAY" data-desc="素色漫反射 · 检视体量、比例与负空间">
+                <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                <img data-asset="renders/obs-clay.jpg" alt="悬星台白模通道：素色建筑体块" loading="lazy" decoding="async" hidden>
+              </div>
+              <div class="pass-frame" data-pass="wire" data-plate data-title="线框 · WIREFRAME" data-desc="三角拓扑 · 程序化构件的骨架">
+                <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                <img data-asset="renders/obs-wire.jpg" alt="悬星台线框通道：建筑与地形的三角网格" loading="lazy" decoding="async" hidden>
+              </div>
+              <div class="pass-frame" data-pass="normal" data-plate data-title="法线 · NORMAL" data-desc="表面朝向的纯数学肖像 · 检查倒角与曲面">
+                <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                <img data-asset="renders/obs-normal.jpg" alt="悬星台法线通道：以表面法线着色的建筑与地形" loading="lazy" decoding="async" hidden>
+              </div>
+              <span class="pass__stamp mono" aria-hidden="true">OBS / 01</span>
+              <button class="pass__zoom" type="button" data-pass-zoom aria-label="放大查看当前通道">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/></svg>
+                <span>放大 <em>VIEW</em></span>
+              </button>
+            </div>
+            <div class="pass__caption">
+              <div class="pass__caption-text">
+                <p class="pass__title" data-pass-title>—</p>
+                <p class="pass__desc" data-pass-desc>—</p>
+              </div>
+              <span class="pass__index mono" data-pass-index>—</span>
+            </div>
+          </div>
+
+          <figure class="detail plate" data-plate data-if-present="renders/obs-detail.jpg" data-zoom-group="obs-detail" data-zoom-caption="悬星台 · 局部 / OBSERVATORY — DETAIL" hidden>
+            <img data-asset="renders/obs-detail.jpg" alt="悬星台局部特写：砂岩、铜绿与黄铜构件的材质细节" loading="lazy" decoding="async" hidden>
+            <figcaption>
+              <span>局部 · 材质特写</span>
+              <em>DETAIL — STONE, PATINA &amp; BRASS</em>
+              <i class="zoom-hint mono">点击放大 <em>ZOOM</em></i>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHAPTER 02 · 晶生 ═══════════════════════════ -->
+    <section class="chapter chapter--crystal" id="chrysalis" data-section="chrysalis" data-accent="crystal" aria-label="第二章 — 晶生">
+      <div class="container">
+        <header class="crystal__head">
+          <p class="eyebrow reveal"><i>第二章</i><span>CHAPTER 02</span><span class="rule" aria-hidden="true"></span><span>有机距离场 · 实时渲染</span><em>ORGANIC SDF · REAL-TIME GLSL</em></p>
+        </header>
+
+        <div class="crystal__intro">
+          <div class="crystal__lede">
+            <span class="crystal__ghost reveal" aria-hidden="true">02</span>
+            <p class="kicker reveal"><span>晶生</span><em>CHRYSALIS</em></p>
+            <h2 class="crystal__title reveal">晶生</h2>
+            <p class="crystal__title-en reveal">Chrysalis</p>
+            <p class="crystal__tagline reveal">数学的褶皱里，<br>长出一枚会发光的种子。</p>
+            <p class="crystal__tagline-en reveal"><em>Inside the folds of mathematics, a luminous seed takes form.</em></p>
+            <div class="prose reveal">
+              <p>有符号距离场层层折叠出有机形态：<span data-meta="crystal.folds" data-format="count">—</span> 层花瓣、<span data-meta="crystal.petals" data-format="int">—</span> 片花瓣，围着一枚熔金种子与环绕的珠粒。每一帧都在浏览器里被重新雕刻、折射、发光——它没有网格，也没有贴图，只有一段场函数、一圈步进循环，以及由你决定的一束光。</p>
+              <p class="prose__en"><em>Layer upon layer of a signed distance field folds into an organic form — petals around a molten seed, pearls in orbit — re-sculpted, refracted and lit on every frame. No mesh, no texture map: only a field function, a marching loop, and a light you can turn.</em></p>
+            </div>
+            <dl class="meter reveal">
+              <div><dt>媒介 <em>MEDIUM</em></dt><dd>GLSL 片元着色器 · WebGL2</dd></div>
+              <div><dt>卷首种子 <em>HERO SEED</em></dt><dd>0007 — 晶体</dd></div>
+              <div><dt>求值 <em>EVALUATION</em></dt><dd>逐像素 SDF · 实时光线步进</dd></div>
+            </dl>
+          </div>
+
+          <figure class="print reveal" data-plate>
+            <span class="print__pin mono" aria-hidden="true">NO. 02 / 04</span>
+            <div class="print__mat">
+              <div class="print__img plate" data-plate>
+                <div class="plate__fallback" aria-hidden="true">
+                  <span class="plate__ph-num">02</span>
+                  <span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span>
+                </div>
+                <img data-asset="renders/crystal-hero.jpg" alt="晶生：一枚由有符号距离场折叠而成的发光晶体种子，珠光青与紫罗兰色的折射" loading="lazy" decoding="async" hidden>
+              </div>
+              <figcaption class="print__caption">
+                <span class="print__cap-title">图版 02 — 成片 <em>PLATE 02 · BEAUTY</em></span>
+                <span class="print__cap-meta mono">GLSL RAYMARCH — <span data-meta="crystal.resolution" data-format="res">2400 × 1600</span></span>
+              </figcaption>
+            </div>
+            <p class="print__note mono">第二件作品 · 它从未被真正“建模” <em>THE SECOND WORK — NEVER ACTUALLY “MODELLED”</em></p>
+          </figure>
+        </div>
+
+        <div class="live" data-specimen>
+          <div class="live__stage">
+            <div class="live__frame">
+              <canvas data-specimen-canvas role="img" aria-label="晶生实时标本：有符号距离场晶体，可拖拽转动"></canvas>
+              <div class="live__fallback" data-plate>
+                <div class="live__fallback-art" aria-hidden="true"></div>
+                <img data-asset="renders/crystal-hero.jpg" data-lazy-fallback alt="晶生静帧：发光的晶体种子" loading="lazy" decoding="async" hidden>
+                <p class="live__fallback-note"><span>静帧 <em>STILL</em></span><i></i><span>实时渲染默认关闭 <em>LIVE RENDER OFF</em></span></p>
+              </div>
+              <div class="live__igniting" aria-hidden="true">
+                <span class="ignite-spinner"></span>
+                <span class="ignite-text">正在点亮实时标本 <em>IGNITING LIVE SPECIMEN</em></span>
+              </div>
+              <span class="stage__tag stage__tag--tl mono">实时标本 <em>LIVE SPECIMEN</em></span>
+              <span class="stage__tag stage__tag--tr mono">SEED <b data-specimen-seed>0023</b></span>
+              <span class="stage__tag stage__tag--bl mono">拖拽转动 · 每一帧重新求值</span>
+              <span class="stage__tag stage__tag--br mono">DRAG TO ORBIT — RECOMPUTED EVERY FRAME</span>
+            </div>
+            <p class="live__hint mono">同一段着色器，第二枚种子 <em>THE SAME SHADER, A SECOND SEED</em></p>
+          </div>
+
+          <aside class="live__console">
+            <p class="panel-label mono">操作台 <em>CONSOLE</em></p>
+            <div class="console__seed">
+              <div class="console__seed-num">
+                <span class="mono">当前种子 <em>CURRENT SEED</em></span>
+                <strong data-specimen-seed-big>0023</strong>
+              </div>
+              <button class="btn btn--gold" type="button" data-specimen-randomize>
+                <span>换一颗种子</span><em>RANDOMIZE</em>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+              </button>
+            </div>
+            <div class="console__block">
+              <p class="panel-label mono">材质 <em>MATERIAL</em></p>
+              <div class="mat-grid" role="group" aria-label="晶体材质">
+                <button type="button" class="mat-btn" data-specimen-mode="glass" aria-pressed="false"><i class="mat-swatch mat-swatch--glass"></i><span>玻璃</span><em>GLASS</em></button>
+                <button type="button" class="mat-btn" data-specimen-mode="gold" aria-pressed="false"><i class="mat-swatch mat-swatch--gold"></i><span>鎏金</span><em>GILT</em></button>
+                <button type="button" class="mat-btn" data-specimen-mode="obsidian" aria-pressed="false"><i class="mat-swatch mat-swatch--obsidian"></i><span>曜石</span><em>OBSIDIAN</em></button>
+                <button type="button" class="mat-btn" data-specimen-mode="wire" aria-pressed="false"><i class="mat-swatch mat-swatch--wire"></i><span>线框</span><em>WIRE</em></button>
+              </div>
+            </div>
+            <div class="console__block">
+              <p class="panel-label mono">运行 <em>RUN STATE</em></p>
+              <div class="run-grid">
+                <button type="button" class="toggle-btn" data-specimen-pause aria-pressed="false"><i class="toggle-dot"></i><span data-toggle-label>暂停</span><em data-toggle-label-en>PAUSE</em></button>
+                <button type="button" class="toggle-btn" data-specimen-rotate aria-pressed="true"><i class="toggle-dot"></i><span>自动旋转</span><em>AUTO-ROTATE</em></button>
+              </div>
+            </div>
+            <div class="console__block console__proof">
+              <p class="panel-label mono">SDF → 网格 <em>SDF → MESH</em></p>
+              <div class="proof__flow mono"><span>SDF</span><i aria-hidden="true">→</i><span>MARCHING CUBES</span><i aria-hidden="true">→</i><span>GLB</span></div>
+              <dl class="mini-specs">
+                <div><dt>网格三角面 <em>TRIANGLES</em></dt><dd data-meta="crystal.triangles" data-format="int">—</dd></div>
+                <div><dt>顶点 <em>VERTICES</em></dt><dd data-meta="crystal.vertices" data-format="int">—</dd></div>
+                <div><dt>花瓣 <em>PETALS · LAYERS</em></dt><dd><span data-meta="crystal.petals" data-format="int">—</span> 片 · <span data-meta="crystal.folds" data-format="count">—</span> 层</dd></div>
+                <div><dt>体素网格 · 种子 <em>SDF GRID · SEED</em></dt><dd><span data-meta="crystal.grid" data-format="grid">—</span> · <span data-meta="crystal.seed" data-format="count">—</span></dd></div>
+                <div><dt>文件大小 <em>FILE</em></dt><dd><span data-file-size="models/chrysalis.glb">—</span></dd></div>
+              </dl>
+              <a class="btn btn--outline btn--sm" data-if-present="models/chrysalis.glb" data-asset-href="models/chrysalis.glb" download hidden>
+                <span>下载网格</span><em>CHRYSALIS.GLB</em>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+              </a>
+              <p class="proof__note" data-if-absent="models/chrysalis.glb">网格导出准备中 <em>MESH EXPORT IN PREPARATION</em></p>
+            </div>
+          </aside>
+        </div>
+
+        <figure class="crystal__detail detail detail--wide detail--natural plate" data-plate data-if-present="renders/crystal-detail.jpg" data-zoom-group="crystal-detail" data-zoom-caption="晶生 · 局部 / CHRYSALIS — DETAIL" hidden>
+          <img data-asset="renders/crystal-detail.jpg" alt="晶生局部特写：暗色虹彩玻璃花瓣、金色花蕊与环绕的珠粒" loading="lazy" decoding="async" hidden>
+          <figcaption>
+            <span>局部 · 花瓣与金丝</span>
+            <em>DETAIL — SMOKED GLASS &amp; GOLD FILIGREE</em>
+            <i class="zoom-hint mono">点击放大 <em>ZOOM</em></i>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHAPTER 03 · 浑天 (PAPER) ═══════════════════════════ -->
+    <section class="chapter chapter--armillary paper" id="armillary" data-section="armillary" data-accent="armillary" aria-label="第三章 — 浑天">
+      <div class="container">
+        <p class="eyebrow eyebrow--ink reveal"><i>第三章</i><span>CHAPTER 03</span><span class="rule" aria-hidden="true"></span><span>精细硬表面 · 实时 PBR 检视</span><em>PRECISION HARD-SURFACE · REAL-TIME PBR</em></p>
+        <div class="arm__masthead">
+          <div class="arm__title-wrap">
+            <span class="arm__ghost reveal" aria-hidden="true">03</span>
+            <h2 class="arm__title reveal">浑天</h2>
+            <p class="arm__title-en reveal">The Armillary</p>
+          </div>
+          <div class="arm__intro">
+            <p class="arm__tagline reveal">黄铜与齿轮，把时间折叠成一只天球。</p>
+            <p class="arm__tagline-en reveal"><em>Brass and gears fold time into a celestial sphere.</em></p>
+            <div class="prose prose--ink reveal">
+              <p>七重环轨、3,660 道刻度、185 枚齿轮齿与十二宫徽记，围绕一枚想象中的天极缓缓校准。整件仪器由程序化硬表面建模完成，导出为 glTF——此刻它正以 PBR 在你的浏览器里，等待被转动。</p>
+              <p class="prose__en"><em>Seven nested rings, 3,660 engraved ticks, 185 gear teeth and twelve zodiac medallions calibrate themselves around an imagined pole. Built entirely as procedural hard-surface geometry and exported as glTF, the instrument now waits in your browser to be turned.</em></p>
+            </div>
+            <ul class="palette-list reveal" aria-label="浑天材质色板">
+              <li><i style="--c:#C9A35C"></i><span>黄铜</span><em>M_Brass</em></li>
+              <li><i style="--c:#2E4A57"></i><span>烤蓝钢</span><em>M_BluedSteel</em></li>
+              <li><i style="--c:#121417"></i><span>黑曜石</span><em>M_Obsidian</em></li>
+              <li><i style="--c:#C2402A"></i><span>红宝石</span><em>M_Ruby</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage reveal" data-viewer>
+          <div class="stage__view">
+            <div class="stage__canvas-wrap">
+              <canvas class="stage__canvas" data-viewer-canvas tabindex="0" aria-label="浑天仪实时三维检视：拖拽旋转，方向键旋转，加减键缩放，R 键复位"></canvas>
+              <div class="stage__fallback" data-viewer-fallback>
+                <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                <img data-asset="renders/armillary-hero.jpg" alt="浑天仪主视觉静帧：黄铜、烤蓝钢与黑曜石构成的浑天仪" loading="lazy" decoding="async" hidden>
+                <p class="stage__fallback-note"><span data-viewer-note>静帧 <em>STILL</em></span><i></i><span>实时模型暂不可用 <em>LIVE MODEL UNAVAILABLE</em></span></p>
+              </div>
+              <div class="stage__loading" data-viewer-loading hidden>
+                <span class="stage__spinner" aria-hidden="true"></span>
+                <p>正在载入模型 <em>LOADING MESH</em></p>
+                <span class="stage__pct mono" data-viewer-pct>000</span>
+              </div>
+              <span class="stage__tag stage__tag--tl mono">实时检视 <em>LIVE INSPECTION</em></span>
+              <span class="stage__tag stage__tag--tr mono">GLTF 2.0 · PBR · ACES</span>
+              <span class="stage__tag stage__tag--bl mono" data-viewer-hint>拖拽旋转 · 滚轮留给页面 · 双击复位</span>
+              <span class="stage__tag stage__tag--br mono" data-viewer-hint-en>DRAG TO ORBIT · PINCH TO ZOOM · SCROLL STAYS FREE</span>
+              <span class="stage__tick stage__tick--tl" aria-hidden="true"></span>
+              <span class="stage__tick stage__tick--tr" aria-hidden="true"></span>
+              <span class="stage__tick stage__tick--bl" aria-hidden="true"></span>
+              <span class="stage__tick stage__tick--br" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <aside class="stage__panel">
+            <div class="panel-block" data-viewer-controls>
+              <p class="panel-label mono">材质主题 <em>MATERIAL THEME</em></p>
+              <div class="theme-grid" role="group" aria-label="材质主题">
+                <button type="button" class="chip" data-theme="modeled" aria-pressed="false"><i class="chip__swatch chip__swatch--modeled"></i><span>原貌</span><em>AS MODELED</em></button>
+                <button type="button" class="chip" data-theme="obsidian-gold" aria-pressed="false"><i class="chip__swatch chip__swatch--obsidian"></i><span>曜石鎏金</span><em>OBSIDIAN GILT</em></button>
+                <button type="button" class="chip" data-theme="celadon" aria-pressed="false"><i class="chip__swatch chip__swatch--celadon"></i><span>青蓝</span><em>CELADON BLUE</em></button>
+                <button type="button" class="chip" data-theme="wire" aria-pressed="false"><i class="chip__swatch chip__swatch--wire"></i><span>线框</span><em>WIREFRAME</em></button>
+              </div>
+            </div>
+            <div class="panel-block" data-viewer-controls>
+              <p class="panel-label mono">视角 <em>VIEW</em></p>
+              <div class="view-grid" role="group" aria-label="视角控制">
+                <button type="button" class="icon-btn" data-view-act="left" aria-label="向左旋转 15 度">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 19v-6h6"/></svg>
+                </button>
+                <button type="button" class="icon-btn" data-view-act="right" aria-label="向右旋转 15 度">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 12a8 8 0 1 0-2.3 5.6M20 19v-6h-6"/></svg>
+                </button>
+                <button type="button" class="icon-btn" data-view-act="zoom-in" aria-label="拉近视角">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <button type="button" class="icon-btn" data-view-act="zoom-out" aria-label="拉远视角">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+                <button type="button" class="icon-btn icon-btn--wide" data-view-act="reset"><span>复位</span><em>RESET</em></button>
+                <button type="button" class="icon-btn icon-btn--wide is-on" data-view-act="autorotate" aria-pressed="true"><span>自动旋转</span><em>AUTO-ROTATE</em></button>
+              </div>
+            </div>
+            <div class="panel-block">
+              <p class="panel-label mono">取得 <em>TAKE AWAY</em></p>
+              <div class="stage__downloads">
+                <a class="btn btn--gold btn--sm" data-if-present="models/armillary.glb" data-asset-href="models/armillary.glb" download hidden>
+                  <span>下载模型</span><em>ARMILLARY.GLB · <b data-file-size="models/armillary.glb">—</b></em>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+                </a>
+                <p class="stage__downloads-empty" data-if-absent="models/armillary.glb">模型导出准备中 <em>GLB EXPORT IN PREPARATION</em></p>
+              </div>
+            </div>
+            <div class="panel-block panel-block--stats">
+              <p class="panel-label mono">规格 <em>SPECIFICATION</em></p>
+              <dl class="mini-specs">
+                <div><dt>三角面 <em>TRIANGLES</em></dt><dd data-meta="armillary.triangles" data-format="int">—</dd></div>
+                <div><dt>对象 <em>OBJECTS</em></dt><dd data-meta="armillary.objects" data-format="int">—</dd></div>
+                <div><dt>材质 <em>MATERIALS</em></dt><dd data-meta="armillary.materials" data-format="count">—</dd></div>
+                <div><dt>格式 <em>FORMAT</em></dt><dd>GLB · glTF 2.0</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <div class="arm__plates">
+          <header class="subhead reveal">
+            <p class="eyebrow eyebrow--ink"><i>图版</i><span>PLATES</span></p>
+            <p class="subhead__note">四条通道，一只仪器。 <em>Four passes, one instrument.</em></p>
+          </header>
+          <div class="arm__plates-grid">
+            <div class="pass pass--thumbs" data-pass-group="armillary">
+              <div class="pass__thumbs" role="tablist" aria-label="浑天渲染通道" data-pass-tabs>
+                <button type="button" class="pass-thumb" role="tab" aria-selected="false" data-pass-btn="hero">
+                  <span class="pass-thumb__img"><img data-asset="renders/armillary-hero.jpg" alt="" loading="lazy" decoding="async" hidden></span>
+                  <span class="pass-thumb__cap"><i>01</i><b>成片</b><em>BEAUTY</em></span>
+                </button>
+                <button type="button" class="pass-thumb" role="tab" aria-selected="false" data-pass-btn="clay">
+                  <span class="pass-thumb__img"><img data-asset="renders/armillary-clay.jpg" alt="" loading="lazy" decoding="async" hidden></span>
+                  <span class="pass-thumb__cap"><i>02</i><b>白模</b><em>CLAY</em></span>
+                </button>
+                <button type="button" class="pass-thumb" role="tab" aria-selected="false" data-pass-btn="wire">
+                  <span class="pass-thumb__img"><img data-asset="renders/armillary-wire.jpg" alt="" loading="lazy" decoding="async" hidden></span>
+                  <span class="pass-thumb__cap"><i>03</i><b>线框</b><em>WIRE</em></span>
+                </button>
+                <button type="button" class="pass-thumb" role="tab" aria-selected="false" data-pass-btn="normal">
+                  <span class="pass-thumb__img"><img data-asset="renders/armillary-normal.jpg" alt="" loading="lazy" decoding="async" hidden></span>
+                  <span class="pass-thumb__cap"><i>04</i><b>法线</b><em>NORMAL</em></span>
+                </button>
+              </div>
+              <div class="pass__frame">
+                <div class="pass-frame" data-pass="hero" data-plate data-title="成片 · BEAUTY" data-desc="Cycles 路径追踪 · 黄铜、烤蓝钢与红宝石的最终影调">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/armillary-hero.jpg" alt="浑天仪成片通道：黄铜环轨、齿轮与黑曜石底座" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="clay" data-plate data-title="白模 · CLAY" data-desc="素色漫反射 · 检视环轨的粗细与层级">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/armillary-clay.jpg" alt="浑天仪白模通道：环轨与刻度的素色形体" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="wire" data-plate data-title="线框 · WIREFRAME" data-desc="三角拓扑 · 精密硬表面的骨架">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/armillary-wire.jpg" alt="浑天仪线框通道：环轨与齿轮的三角网格" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="normal" data-plate data-title="法线 · NORMAL" data-desc="表面朝向的纯数学肖像 · 检查倒角与浮雕">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/armillary-normal.jpg" alt="浑天仪法线通道：以表面法线着色的仪器" loading="lazy" decoding="async" hidden>
+                </div>
+                <span class="pass__stamp mono" aria-hidden="true">ARM / 03</span>
+                <button class="pass__zoom" type="button" data-pass-zoom aria-label="放大查看当前通道">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/></svg>
+                  <span>放大 <em>VIEW</em></span>
+                </button>
+              </div>
+              <div class="pass__caption">
+                <div class="pass__caption-text">
+                  <p class="pass__title" data-pass-title>—</p>
+                  <p class="pass__desc" data-pass-desc>—</p>
+                </div>
+                <span class="pass__index mono" data-pass-index>—</span>
+              </div>
+            </div>
+
+            <aside class="arm__aside">
+              <figure class="video-tile" data-if-present="video/armillary-turntable.mp4" hidden>
+                <div class="video-tile__frame">
+                  <video data-asset="video/armillary-turntable.mp4" data-poster-asset="video/armillary-turntable-poster.jpg" muted loop playsinline preload="none" aria-label="浑天仪 360 度转台影像"></video>
+                  <button class="video-tile__toggle" type="button" data-turntable-toggle aria-label="播放或暂停转台影像" hidden>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  </button>
+                </div>
+                <figcaption><span>转台 · 360°</span><em>TURNTABLE — ARMILLARY-TURNTABLE.MP4</em></figcaption>
+              </figure>
+
+              <div class="note-card reveal">
+                <p class="panel-label mono">图版注记 <em>PLATE NOTES</em></p>
+                <ul class="notes__list notes__list--ink" role="list">
+                  <li><i>A</i><span>七重环轨</span><em>SEVEN NESTED RINGS</em></li>
+                  <li><i>B</i><span>3,660 道刻度</span><em>3,660 ENGRAVED TICKS</em></li>
+                  <li><i>C</i><span>185 枚齿轮齿</span><em>185 GEAR TEETH</em></li>
+                  <li><i>D</i><span>十二宫徽记</span><em>TWELVE ZODIAC MEDALLIONS</em></li>
+                  <li><i>E</i><span>材质命名 M_*</span><em>M_BRASS · M_GOLD · M_BLUEDSTEEL · M_OBSIDIAN · M_RUBY · M_IVORY · M_GLOW</em></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+          <div class="arm__details" data-empty-hide>
+              <figure class="detail plate" data-plate data-if-present="renders/armillary-detail.jpg" data-zoom-group="armillary-detail" data-zoom-caption="浑天 · 局部 / ARMILLARY — DETAIL" hidden>
+                <img data-asset="renders/armillary-detail.jpg" alt="浑天仪局部特写：3,660 道刻度、十二宫徽记与红宝石轴承" loading="lazy" decoding="async" hidden>
+                <figcaption>
+                  <span>局部 · 刻度与徽记</span>
+                  <em>DETAIL — TICKS &amp; MEDALLIONS</em>
+                  <i class="zoom-hint mono">点击放大 <em>ZOOM</em></i>
+                </figcaption>
+              </figure>
+
+              <figure class="detail plate" data-plate data-if-present="renders/armillary-mech-detail.jpg" data-zoom-group="armillary-mech-detail" data-zoom-caption="浑天 · 机芯 / ARMILLARY — MECHANISM" hidden>
+                <img data-asset="renders/armillary-mech-detail.jpg" alt="浑天仪机芯特写：185 枚齿轮齿、轴系与红宝石轴承" loading="lazy" decoding="async" hidden>
+                <figcaption>
+                  <span>机芯 · 齿轮与轴系</span>
+                  <em>MECHANISM — 185 GEAR TEETH</em>
+                  <i class="zoom-hint mono">点击放大 <em>ZOOM</em></i>
+                </figcaption>
+              </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CHAPTER 04 · 云田 ═══════════════════════════ -->
+    <section class="chapter chapter--terraces" id="terraces" data-section="terraces" data-accent="terraces" aria-label="第四章 — 云田">
+      <article class="cover cover--terraces">
+        <div class="cover__media plate" data-plate>
+          <div class="plate__fallback cover__ph" aria-hidden="true">
+            <span class="plate__ph-num">04</span>
+            <span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span>
+          </div>
+          <img class="cover__img" data-asset="renders/terraces-hero.jpg" alt="云田：晨光中的程序化梯田与云海，等高线切开山脊，水面映着松林与远山" loading="lazy" decoding="async" hidden>
+          <div class="cover__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="cover__ghost cover__ghost--right reveal" aria-hidden="true">04</div>
+        <h2 class="cover__vertical-title" aria-label="云田"><span class="reveal" aria-hidden="true">云</span><span class="reveal" aria-hidden="true">田</span></h2>
+        <div class="cover__inner cover__inner--terraces container">
+          <header class="cover__top">
+            <p class="eyebrow eyebrow--light reveal"><i>第四章</i><span>CHAPTER 04</span></p>
+            <p class="cover__medium reveal">程序化地形 · 体积晨光 <em>PROCEDURAL TERRAIN · VOLUMETRIC DAWN</em></p>
+          </header>
+          <div class="cover__title-wrap cover__title-wrap--terraces">
+            <h2 class="cover__title reveal">云田</h2>
+            <p class="cover__title-en reveal">Cloud Terraces</p>
+          </div>
+          <div class="cover__bottom">
+            <div class="cover__tag-wrap">
+              <p class="cover__tagline reveal">把山脊削成等高线，<br>让云在田埂间漫上来。</p>
+              <p class="cover__tagline-en reveal"><em>Shave the ridgelines into contours; let the clouds spill between the paddies.</em></p>
+            </div>
+            <dl class="cover__facts reveal">
+              <div><dt>媒介 <em>MEDIUM</em></dt><dd>高度场 · 侵蚀 · 体积光</dd></div>
+              <div><dt>画幅 <em>PLATE</em></dt><dd data-meta="terraces.resolution" data-format="res">2400 × 1600</dd></div>
+              <div><dt>编号 <em>NO.</em></dt><dd>PLATE 04 — BEAUTY</dd></div>
+            </dl>
+          </div>
+        </div>
+        <span class="cover__vertical cover__vertical--left" aria-hidden="true">云田 · 把山脊削成等高线 · 让云在田埂间漫上来</span>
+      </article>
+
+      <div class="terraces__body container">
+        <div class="terraces__grid">
+          <aside class="terraces__side">
+            <p class="eyebrow reveal"><i>图版 04</i><span>THE FOURTH WORLD</span></p>
+            <p class="terraces__quote reveal">高度场叠加上升侵蚀，等高线切出梯田；晨光穿过云海，落在水面与松林之间。</p>
+            <p class="terraces__quote-en reveal"><em>A heightfield meets uplift and erosion; contours carve the terraces, and dawn crosses the cloud sea to rest on water and pine.</em></p>
+            <div class="prose reveal">
+              <p>山脊被一层层削成等高线，水沿着田埂漫开，映出天色。程序生成的地形先隆起、再被侵蚀、最后被耕作成梯田；一座小亭与几株松树，是这片风景里仅有的人造之物。</p>
+              <p class="prose__en"><em>Ridges are shaved, contour by contour; water spills along the bunds and mirrors the sky. The terrain is first uplifted, then eroded, then cultivated into paddies; a single pavilion and a few pines are the only things that were built by hand.</em></p>
+            </div>
+            <div class="terraces__contour reveal" aria-hidden="true">
+              <svg viewBox="0 0 420 250" fill="none" stroke="currentColor" stroke-width="0.9" preserveAspectRatio="xMidYMid meet">
+                <path d="M8 196c38-10 46-42 84-40s44 30 86 22 42-54 86-50 44 46 88 34 38-42 60-50"/>
+                <path d="M2 214c44-10 56-40 96-36s46 28 86 18 46-50 90-44 48 42 92 30 30-36 48-44"/>
+                <path d="M22 172c34-12 44-40 78-38s40 26 76 18 40-48 80-44 40 40 80 30 34-34 52-42"/>
+                <path d="M56 142c26-14 34-34 62-32s36 22 64 14 34-38 68-34 34 32 68 24 28-26 42-32"/>
+                <path d="M102 112c20-14 26-26 48-24s30 16 52 10 28-28 52-24 28 22 52 18 22-18 32-22"/>
+                <path d="M160 88c14-10 20-18 36-16s24 12 40 8 22-18 40-16 24 14 38 12"/>
+                <circle cx="312" cy="52" r="15"/><circle cx="312" cy="52" r="5.5"/>
+                <path d="M8 236h404" stroke-opacity=".45"/>
+              </svg>
+              <span class="terraces__contour-label mono">层高 0.25 — 等高线 / CONTOUR STUDY</span>
+            </div>
+            <dl class="specs reveal" aria-label="云田制作数据">
+              <div class="spec"><dt>三角面 <em>TRIANGLES</em></dt><dd data-meta="terraces.triangles" data-format="int">—</dd></div>
+              <div class="spec"><dt>对象 <em>OBJECTS</em></dt><dd data-meta="terraces.objects" data-format="int">—</dd></div>
+              <div class="spec"><dt>采样 <em>SAMPLES</em></dt><dd data-meta="terraces.samples" data-format="spp">—</dd></div>
+              <div class="spec"><dt>渲染用时 <em>RENDER TIME</em></dt><dd data-meta="terraces.render_seconds" data-format="duration">—</dd></div>
+              <div class="spec"><dt>画幅 <em>RESOLUTION</em></dt><dd data-meta="terraces.resolution" data-format="res">2400 × 1600</dd></div>
+              <div class="spec"><dt>渲染器 <em>RENDERER</em></dt><dd data-meta="terraces.renderer" data-format="renderer">Blender 4.3 · Cycles</dd></div>
+            </dl>
+          </aside>
+
+          <div class="terraces__viewer">
+            <div class="pass pass--rail" data-pass-group="terraces">
+              <div class="pass__frame">
+                <div class="pass-frame" data-pass="hero" data-plate data-title="成片 · BEAUTY" data-desc="Cycles 路径追踪 · 晨光穿过云海，落在水面与松林之间">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/terraces-hero.jpg" alt="云田成片通道：晨光中的梯田、云海与远山" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="clay" data-plate data-title="白模 · CLAY" data-desc="素色漫反射 · 检视梯田的等高线节奏">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/terraces-clay.jpg" alt="云田白模通道：梯田与山体的素色形体" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="wire" data-plate data-title="线框 · WIREFRAME" data-desc="三角拓扑 · 高度场的网格密度">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/terraces-wire.jpg" alt="云田线框通道：梯田与地形的三角网格" loading="lazy" decoding="async" hidden>
+                </div>
+                <div class="pass-frame" data-pass="normal" data-plate data-title="法线 · NORMAL" data-desc="表面朝向的纯数学肖像 · 检查田埂与坡面">
+                  <div class="plate__fallback" aria-hidden="true"><span class="plate__ph-label">图版制作中 <em>PLATE IN PREPARATION</em></span></div>
+                  <img data-asset="renders/terraces-normal.jpg" alt="云田法线通道：以表面法线着色的梯田地形" loading="lazy" decoding="async" hidden>
+                </div>
+                <span class="pass__stamp mono" aria-hidden="true">TER / 04</span>
+                <button class="pass__zoom" type="button" data-pass-zoom aria-label="放大查看当前通道">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/></svg>
+                  <span>放大 <em>VIEW</em></span>
+                </button>
+              </div>
+              <div class="pass__side">
+                <p class="panel-label mono">通道 <em>PASSES</em></p>
+                <div class="pass__rail" role="tablist" aria-label="云田渲染通道" data-pass-tabs>
+                  <button type="button" class="rail-tab" role="tab" aria-selected="false" data-pass-btn="hero"><i>01</i><span><b>成片</b><em>BEAUTY</em></span></button>
+                  <button type="button" class="rail-tab" role="tab" aria-selected="false" data-pass-btn="clay"><i>02</i><span><b>白模</b><em>CLAY</em></span></button>
+                  <button type="button" class="rail-tab" role="tab" aria-selected="false" data-pass-btn="wire"><i>03</i><span><b>线框</b><em>WIRE</em></span></button>
+                  <button type="button" class="rail-tab" role="tab" aria-selected="false" data-pass-btn="normal"><i>04</i><span><b>法线</b><em>NORMAL</em></span></button>
+                </div>
+                <div class="pass__caption">
+                  <div class="pass__caption-text">
+                    <p class="pass__title" data-pass-title>—</p>
+                    <p class="pass__desc" data-pass-desc>—</p>
+                  </div>
+                  <span class="pass__index mono" data-pass-index>—</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="detail detail--wide plate" data-plate data-if-present="renders/terraces-detail.jpg" data-zoom-group="terraces-detail" data-zoom-caption="云田 · 局部 / CLOUD TERRACES — DETAIL" hidden>
+              <img data-asset="renders/terraces-detail.jpg" alt="云田局部特写：水面、田埂与松林" loading="lazy" decoding="async" hidden>
+              <figcaption>
+                <span>局部 · 水光与松林</span>
+                <em>DETAIL — WATER, BUNDS &amp; PINE</em>
+                <i class="zoom-hint mono">点击放大 <em>ZOOM</em></i>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ ATELIER ═══════════════════════════ -->
+    <section class="atelier" id="atelier" data-section="atelier" aria-label="工坊 — 制作方法">
+      <div class="container">
+        <header class="atelier__head">
+          <p class="eyebrow reveal"><i>工坊</i><span>THE ATELIER</span><span class="rule" aria-hidden="true"></span><span>方法 · 工序 · 数字</span></p>
+          <div class="atelier__title-row">
+            <h2 class="atelier__title reveal"><span>建模 <i>→</i></span><span>材质 <i>→</i></span><span>布光 <i>→</i></span><span>追踪 <i>→</i></span><span>调色 <i>→</i></span><span>交互。</span></h2>
+            <div class="atelier__sub">
+              <p class="atelier__lead reveal">每一步都写成了可以重跑的代码。</p>
+              <p class="atelier__lead-en reveal"><em>Six movements, and every one of them written as code that can run again.</em></p>
+            </div>
+          </div>
+        </header>
+
+        <ol class="process" role="list">
+          <li class="process__step reveal">
+            <span class="process__no mono">01</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><path d="M16 3.5 27 10v12l-11 6.5L5 22V10l11-6.5Z"/><path d="M16 3.5V16m0 0 11-6M16 16 5 10M16 16v12.5"/><path d="M10.5 6.8 21.5 13.2M10.5 25.2V18.8M21.5 13.2v6.4" stroke-opacity=".45"/></svg>
+            </span>
+            <h3 class="process__name">建模</h3>
+            <p class="process__en mono">MODEL</p>
+            <p class="process__desc">以 Python 驱动 Blender，从零搭建建筑、仪器与地形。不导入任何外部模型，所有形体都由参数生成。</p>
+            <p class="process__tool mono">Blender 4.3 · bpy</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__no mono">02</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22" fill="currentColor" fill-opacity=".18"/><path d="M11.5 11.5c1.6-2.2 4.4-3.4 7.2-2.8" stroke-opacity=".6"/><circle cx="20.5" cy="20" r="1.1" fill="currentColor" stroke="none"/><circle cx="13" cy="21" r=".8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3 class="process__name">材质</h3>
+            <p class="process__en mono">MATERIAL</p>
+            <p class="process__desc">节点式 PBR 材质与程序化纹理：砂岩、铜绿、烤蓝钢、黑曜石与玉石，逐层调校粗糙度、金属度与折射。</p>
+            <p class="process__tool mono">Shader Nodes · PBR</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__no mono">03</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><circle cx="16" cy="16" r="5.5"/><path d="M16 2.5v5M16 24.5v5M2.5 16h5M24.5 16h5M6.5 6.5l3.5 3.5M22 22l3.5 3.5M25.5 6.5 22 10M10 22l-3.5 3.5"/></svg>
+            </span>
+            <h3 class="process__name">布光</h3>
+            <p class="process__en mono">LIGHT</p>
+            <p class="process__desc">Nishita 天空与对齐的太阳，辅以灯笼、火光与穿过云层的晨光；让每一束光都有来处，也有归处。</p>
+            <p class="process__tool mono">Nishita Sky · Cycles Lights</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__no mono">04</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><circle cx="6" cy="24" r="2"/><circle cx="17" cy="17" r="1.5"/><circle cx="26" cy="8" r="2"/><path d="M8 23l7.5-5L25 9M17.5 17 20 27" stroke-opacity=".7" stroke-dasharray="2.4 2.4"/><path d="M11 8l3 3M8 11l3-3M23 21l2.4 2.4M25.4 21 23 23.4" stroke-opacity=".45"/></svg>
+            </span>
+            <h3 class="process__name">追踪</h3>
+            <p class="process__en mono">TRACE</p>
+            <p class="process__desc">Cycles 路径追踪，128–192 采样搭配 OpenImageDenoise；在 CPU 上耐心等待噪点退去，让光线自己找到答案。</p>
+            <p class="process__tool mono">Cycles CPU · OpenImageDenoise</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__no mono">05</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="13" r="7"/><circle cx="20" cy="13" r="7"/><circle cx="16" cy="20" r="7"/><path d="M16 5v22M5.5 13h21" stroke-opacity=".3"/></svg>
+            </span>
+            <h3 class="process__name">调色</h3>
+            <p class="process__en mono">GRADE</p>
+            <p class="process__desc">轻微辉光、暗角与细颗粒，在保持干净的前提下统一影调；白模、线框与法线则保留为制作档案。</p>
+            <p class="process__tool mono">tools/post.py · ffmpeg</p>
+          </li>
+          <li class="process__step reveal">
+            <span class="process__no mono">06</span>
+            <span class="process__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 5.5 24 15l-7 1.8L13.5 25 9 5.5Z" fill="currentColor" fill-opacity=".14"/><path d="M16 16c5.5-1.5 10-5 11.5-11" stroke-opacity=".5"/><circle cx="28" cy="4.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3 class="process__name">交互</h3>
+            <p class="process__en mono">INTERACT</p>
+            <p class="process__desc">同一批资产进入浏览器：GLSL 实时光线步进、glTF + Three.js PBR 检视，以及可下载的模型与图版。</p>
+            <p class="process__tool mono">GLSL ES 3.0 · Three.js r170</p>
+          </li>
+        </ol>
+
+        <div class="toolchain reveal">
+          <span class="toolchain__label mono">工具链 <em>TOOLCHAIN</em></span>
+          <ul class="toolchain__list" role="list">
+            <li>Blender 4.3</li>
+            <li>Cycles CPU</li>
+            <li>OpenImageDenoise</li>
+            <li>GLSL ES 3.0</li>
+            <li>WebGL2 Raymarch</li>
+            <li>glTF 2.0</li>
+            <li>Three.js r170</li>
+            <li>ffmpeg</li>
+            <li>Vite</li>
+          </ul>
+        </div>
+
+        <div class="contact" data-contact-sheet data-empty-hide>
+          <header class="subhead reveal">
+            <p class="eyebrow"><i>制作档案</i><span>MAKING OF — CONTACT SHEET</span></p>
+            <p class="subhead__note">每一张成片旁边，都留着它的白模、线框与法线。 <em>Beside every final frame live its clay, wire and normal passes.</em></p>
+          </header>
+          <div class="contact__grid">
+            <figure class="cs-item" data-plate data-if-present="renders/obs-clay.jpg" data-zoom-group="contact" data-zoom-caption="悬星台 · 白模 / OBSERVATORY — CLAY" hidden>
+              <img data-asset="renders/obs-clay.jpg" alt="悬星台白模通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>A1</i><span>悬星台 · 白模</span><em>OBS — CLAY</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/armillary-clay.jpg" data-zoom-group="contact" data-zoom-caption="浑天 · 白模 / ARMILLARY — CLAY" hidden>
+              <img data-asset="renders/armillary-clay.jpg" alt="浑天白模通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>A2</i><span>浑天 · 白模</span><em>ARM — CLAY</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/terraces-clay.jpg" data-zoom-group="contact" data-zoom-caption="云田 · 白模 / CLOUD TERRACES — CLAY" hidden>
+              <img data-asset="renders/terraces-clay.jpg" alt="云田白模通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>A3</i><span>云田 · 白模</span><em>TER — CLAY</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/obs-wire.jpg" data-zoom-group="contact" data-zoom-caption="悬星台 · 线框 / OBSERVATORY — WIRE" hidden>
+              <img data-asset="renders/obs-wire.jpg" alt="悬星台线框通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>B1</i><span>悬星台 · 线框</span><em>OBS — WIRE</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/armillary-wire.jpg" data-zoom-group="contact" data-zoom-caption="浑天 · 线框 / ARMILLARY — WIRE" hidden>
+              <img data-asset="renders/armillary-wire.jpg" alt="浑天线框通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>B2</i><span>浑天 · 线框</span><em>ARM — WIRE</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/terraces-wire.jpg" data-zoom-group="contact" data-zoom-caption="云田 · 线框 / CLOUD TERRACES — WIRE" hidden>
+              <img data-asset="renders/terraces-wire.jpg" alt="云田线框通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>B3</i><span>云田 · 线框</span><em>TER — WIRE</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/obs-normal.jpg" data-zoom-group="contact" data-zoom-caption="悬星台 · 法线 / OBSERVATORY — NORMAL" hidden>
+              <img data-asset="renders/obs-normal.jpg" alt="悬星台法线通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>C1</i><span>悬星台 · 法线</span><em>OBS — NORMAL</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/armillary-normal.jpg" data-zoom-group="contact" data-zoom-caption="浑天 · 法线 / ARMILLARY — NORMAL" hidden>
+              <img data-asset="renders/armillary-normal.jpg" alt="浑天法线通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>C2</i><span>浑天 · 法线</span><em>ARM — NORMAL</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/terraces-normal.jpg" data-zoom-group="contact" data-zoom-caption="云田 · 法线 / CLOUD TERRACES — NORMAL" hidden>
+              <img data-asset="renders/terraces-normal.jpg" alt="云田法线通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>C3</i><span>云田 · 法线</span><em>TER — NORMAL</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/crystal-clay.jpg" data-zoom-group="contact" data-zoom-caption="晶生 · 白模 / CHRYSALIS — CLAY" hidden>
+              <img data-asset="renders/crystal-clay.jpg" alt="晶生白模通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>A4</i><span>晶生 · 白模</span><em>CRY — CLAY</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/crystal-wire.jpg" data-zoom-group="contact" data-zoom-caption="晶生 · 线框（SDF→网格）/ CHRYSALIS — WIREFRAME (SDF → MESH)" hidden>
+              <img data-asset="renders/crystal-wire.jpg" alt="晶生线框通道：由 SDF 导出的实体网格线框" loading="lazy" decoding="async" hidden>
+              <figcaption><i>B4</i><span>晶生 · 线框</span><em>CRY — WIRE · SDF→MESH</em></figcaption>
+            </figure>
+            <figure class="cs-item" data-plate data-if-present="renders/crystal-normal.jpg" data-zoom-group="contact" data-zoom-caption="晶生 · 法线 / CHRYSALIS — NORMAL" hidden>
+              <img data-asset="renders/crystal-normal.jpg" alt="晶生法线通道" loading="lazy" decoding="async" hidden>
+              <figcaption><i>C4</i><span>晶生 · 法线</span><em>CRY — NORMAL</em></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="ledger-wrap">
+          <header class="subhead reveal">
+            <p class="eyebrow"><i>诚实的数字</i><span>THE HONEST NUMBERS</span></p>
+            <p class="subhead__note">采样、用时与面数，均取自各章的制作记录。 <em>Samples, hours and polycounts, straight from each scene's production log.</em></p>
+          </header>
+          <div class="ledger" role="table" aria-label="制作数据一览">
+            <div class="ledger__row ledger__row--head" role="row">
+              <span role="columnheader">作品 <em>WORK</em></span>
+              <span role="columnheader">渲染 <em>RENDERER</em></span>
+              <span role="columnheader">采样 <em>SAMPLES</em></span>
+              <span role="columnheader">画幅 <em>RESOLUTION</em></span>
+              <span role="columnheader">用时 <em>TIME</em></span>
+              <span role="columnheader">三角面 <em>TRIANGLES</em></span>
+              <span role="columnheader">对象 <em>OBJECTS</em></span>
+            </div>
+            <div class="ledger__row reveal" role="row">
+              <span class="ledger__work" role="cell"><i>01</i><b>悬星台</b><em>OBSERVATORY</em></span>
+              <span role="cell" data-label="渲染 RENDER" data-meta="obs.renderer" data-format="renderer">Blender 4.3 · Cycles</span>
+              <span role="cell" data-label="采样 SAMPLES" data-meta="obs.samples" data-format="spp">—</span>
+              <span role="cell" data-label="画幅 RES" data-meta="obs.resolution" data-format="res">2400 × 1600</span>
+              <span role="cell" data-label="用时 TIME" data-meta="obs.render_seconds" data-format="duration">—</span>
+              <span role="cell" data-label="三角面 TRIS" data-meta="obs.triangles" data-format="int">—</span>
+              <span role="cell" data-label="对象 OBJECTS" data-meta="obs.objects" data-format="int">—</span>
+            </div>
+            <div class="ledger__row reveal" role="row">
+              <span class="ledger__work" role="cell"><i>02</i><b>晶生</b><em>CHRYSALIS</em></span>
+              <span role="cell" data-label="渲染 RENDER">GLSL ES 3.0 · 实时</span>
+              <span role="cell" data-label="采样 SAMPLES">逐像素求值</span>
+              <span role="cell" data-label="画幅 RES">浏览器实时</span>
+              <span role="cell" data-label="用时 TIME">实时</span>
+              <span role="cell" data-label="三角面 TRIS" data-meta="crystal.triangles" data-format="int">—</span>
+              <span role="cell" data-label="花瓣 PETALS" data-meta="crystal.petals" data-format="int">—</span>
+            </div>
+            <div class="ledger__row reveal" role="row">
+              <span class="ledger__work" role="cell"><i>03</i><b>浑天</b><em>ARMILLARY</em></span>
+              <span role="cell" data-label="渲染 RENDER" data-meta="armillary.renderer" data-format="renderer">Blender 4.3 · Cycles</span>
+              <span role="cell" data-label="采样 SAMPLES" data-meta="armillary.samples" data-format="spp">—</span>
+              <span role="cell" data-label="画幅 RES" data-meta="armillary.resolution" data-format="res">2400 × 1600</span>
+              <span role="cell" data-label="用时 TIME" data-meta="armillary.render_seconds" data-format="duration">—</span>
+              <span role="cell" data-label="三角面 TRIS" data-meta="armillary.triangles" data-format="int">—</span>
+              <span role="cell" data-label="对象 OBJECTS" data-meta="armillary.objects" data-format="int">—</span>
+            </div>
+            <div class="ledger__row reveal" role="row">
+              <span class="ledger__work" role="cell"><i>04</i><b>云田</b><em>CLOUD TERRACES</em></span>
+              <span role="cell" data-label="渲染 RENDER" data-meta="terraces.renderer" data-format="renderer">Blender 4.3 · Cycles</span>
+              <span role="cell" data-label="采样 SAMPLES" data-meta="terraces.samples" data-format="spp">—</span>
+              <span role="cell" data-label="画幅 RES" data-meta="terraces.resolution" data-format="res">2400 × 1600</span>
+              <span role="cell" data-label="用时 TIME" data-meta="terraces.render_seconds" data-format="duration">—</span>
+              <span role="cell" data-label="三角面 TRIS" data-meta="terraces.triangles" data-format="int">—</span>
+              <span role="cell" data-label="对象 OBJECTS" data-meta="terraces.objects" data-format="int">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chisel">
+          <div class="chisel__code" data-chisel hidden>
+            <p class="panel-label mono">刻刀 <em>THE CHISEL — EXCERPT FROM web/src/crystal.js</em></p>
+            <pre tabindex="0" aria-label="晶生距离场函数代码节选"><code data-chisel-code></code></pre>
+            <p class="chisel__note">实时晶体的距离场折叠函数，逐帧在片元着色器中求值。 <em>The distance-field fold behind the live crystal, evaluated per pixel, per frame.</em></p>
+          </div>
+          <div class="chisel__repro">
+            <p class="panel-label mono">复现 <em>REPRODUCE</em></p>
+            <ul class="repro-list" role="list">
+              <li>
+                <div><span>悬星台 <em>OBSERVATORY</em></span><button class="copy-btn mono" type="button" data-copy="./tools/blender.sh -b --factory-startup -P scenes/observatory/build_scene.py">复制 <em>COPY</em></button></div>
+                <code>./tools/blender.sh -b --factory-startup -P scenes/observatory/build_scene.py</code>
+              </li>
+              <li>
+                <div><span>浑天 <em>ARMILLARY</em></span><button class="copy-btn mono" type="button" data-copy="./tools/blender.sh -b --factory-startup -P scenes/armillary/build_scene.py">复制 <em>COPY</em></button></div>
+                <code>./tools/blender.sh -b --factory-startup -P scenes/armillary/build_scene.py</code>
+              </li>
+              <li>
+                <div><span>云田 <em>CLOUD TERRACES</em></span><button class="copy-btn mono" type="button" data-copy="./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py">复制 <em>COPY</em></button></div>
+                <code>./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py</code>
+              </li>
+              <li>
+                <div><span>网站 <em>WEBSITE</em></span><button class="copy-btn mono" type="button" data-copy="pnpm install &amp;&amp; pnpm build">复制 <em>COPY</em></button></div>
+                <code>pnpm install &amp;&amp; pnpm build</code>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ FILM ═══════════════════════════ -->
+    <section class="film" id="film" data-section="film" aria-label="影像 — 预告短片">
+      <div class="container">
+        <header class="film__head">
+          <p class="eyebrow reveal"><i>影像</i><span>FILM</span><span class="rule" aria-hidden="true"></span><span>一部约一分钟的短片</span><em>A SHORT FILM — ABOUT ONE MINUTE</em></p>
+          <div class="film__title-row">
+            <h2 class="film__title reveal">造物过程，<br>剪成一部短片。</h2>
+            <div class="film__intro reveal">
+              <p>四件作品，从第一行代码到最后一次调色，被剪成一部约一分钟的影片。原创合成配乐与细小声景，也由程序写成。</p>
+              <p class="en"><em>Four works, from the first line of code to the final grade, cut into a short film of about one minute — with an original synthesised score.</em></p>
+            </div>
+          </div>
+        </header>
+
+        <div class="film__screen reveal" data-if-present="video/tiangong-trailer.mp4" hidden>
+          <video id="trailer" controls playsinline preload="none" data-asset="video/tiangong-trailer.mp4" data-poster-asset="video/trailer-poster.jpg" aria-label="天工 · 造物图志 预告短片"></video>
+        </div>
+
+        <div class="film__soon reveal" data-if-absent="video/tiangong-trailer.mp4">
+          <div class="film__soon-bg" data-plate>
+            <img data-asset="video/trailer-poster.jpg" alt="" loading="lazy" decoding="async" hidden>
+            <div class="film__soon-shade" aria-hidden="true"></div>
+          </div>
+          <span class="perf perf--l" aria-hidden="true"></span>
+          <span class="perf perf--r" aria-hidden="true"></span>
+          <div class="film__soon-inner">
+            <span class="seal seal--lg" aria-hidden="true"><span>天</span><span>工</span></span>
+            <p class="film__soon-title">即将放映</p>
+            <p class="film__soon-en">PREMIERE SOON</p>
+            <span class="film__soon-rule" aria-hidden="true"></span>
+            <p class="film__soon-note">影片正在冲印中 <em>THE FILM IS BEING PRINTED</em></p>
+          </div>
+          <span class="film__soon-meta film__soon-meta--tl mono">TIANGONG — A FILM IN FOUR MOVEMENTS</span>
+          <span class="film__soon-meta film__soon-meta--br mono">1920 × 1080 · 24 FPS · H.264 + AAC</span>
+        </div>
+
+        <div class="film__meta reveal">
+          <div><span class="mono">画幅 <em>FORMAT</em></span><strong>1920 × 1080 · 24 FPS</strong></div>
+          <div><span class="mono">声音 <em>SOUND</em></span><strong>原创合成配乐 <em>ORIGINAL SCORE</em></strong></div>
+          <div><span class="mono">编码 <em>CODEC</em></span><strong>H.264 · AAC</strong></div>
+          <div><span class="mono">片长 <em>RUNTIME</em></span><strong data-trailer-runtime>00:54 <em>MIN</em></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ EPILOGUE ═══════════════════════════ -->
+    <section class="epilogue" id="epilogue" data-section="epilogue" aria-label="终章 — 结语与下载">
+      <div class="container">
+        <div class="epilogue__statement">
+          <span class="seal seal--xl reveal" aria-hidden="true"><span>天</span><span>工</span></span>
+          <p class="epilogue__kicker reveal mono">终章 <em>EPILOGUE</em></p>
+          <h2 class="epilogue__quote reveal">机器不创造想象，<br>它只是把想象变成<em>可以看见</em>的东西。</h2>
+          <p class="epilogue__quote-en reveal"><em>The machine does not invent imagination; it only makes imagination visible.</em></p>
+        </div>
+
+        <div class="downloads">
+          <div class="downloads__intro">
+            <p class="eyebrow reveal"><i>下载</i><span>DOWNLOADS</span></p>
+            <p class="downloads__lead reveal">带走这四件作品。<br>检视、拆开、重跑。</p>
+            <p class="downloads__lead-en reveal"><em>Take the four works with you — inspect them, take them apart, run them again.</em></p>
+            <p class="downloads__note reveal">所有文件均由程序生成，可自由取用。 <em>Every file here was generated procedurally. Free to take, study and rebuild.</em></p>
+          </div>
+          <div class="downloads__lists">
+            <div class="dl-group reveal" data-download-group>
+              <p class="panel-label mono">模型 <em>MODELS — GLTF / GLB / STL</em></p>
+              <ul role="list">
+                <li data-if-present="models/chrysalis.glb" hidden>
+                  <a data-asset-href="models/chrysalis.glb" download>
+                    <span class="dl-no mono">M1</span>
+                    <span class="dl-name"><b>晶生 · 种子网格</b><em>CHRYSALIS — MESH</em></span>
+                    <span class="dl-file mono">chrysalis.glb · <i data-file-size="models/chrysalis.glb">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="models/armillary.glb" hidden>
+                  <a data-asset-href="models/armillary.glb" download>
+                    <span class="dl-no mono">M2</span>
+                    <span class="dl-name"><b>浑天 · 完整仪器</b><em>ARMILLARY — ASSEMBLED INSTRUMENT</em></span>
+                    <span class="dl-file mono">armillary.glb · <i data-file-size="models/armillary.glb">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="models/armillary.stl" hidden>
+                  <a data-asset-href="models/armillary.stl" download>
+                    <span class="dl-no mono">M3</span>
+                    <span class="dl-name"><b>浑天 · 打印网格</b><em>ARMILLARY — STL MESH</em></span>
+                    <span class="dl-file mono">armillary.stl · <i data-file-size="models/armillary.stl">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              </ul>
+              <p class="dl-empty" data-if-group-empty>模型整理中 <em>MODELS BEING PREPARED</em></p>
+            </div>
+            <div class="dl-group reveal" data-download-group data-pdf-group hidden>
+              <p class="panel-label mono">图录 · 文档 <em>CATALOGUE · PDF</em></p>
+              <ul role="list" data-pdf-list></ul>
+            </div>
+            <div class="dl-group reveal" data-download-group>
+              <p class="panel-label mono">图版 <em>PLATES — HIGH-RESOLUTION STILLS</em></p>
+              <ul role="list">
+                <li data-if-present="renders/obs-hero.jpg" hidden>
+                  <a data-asset-href="renders/obs-hero.jpg" download>
+                    <span class="dl-no mono">P1</span>
+                    <span class="dl-name"><b>悬星台 · 主视觉</b><em>THE HANGING OBSERVATORY — HERO</em></span>
+                    <span class="dl-file mono">obs-hero.jpg · <i data-file-size="renders/obs-hero.jpg">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="renders/crystal-hero.jpg" hidden>
+                  <a data-asset-href="renders/crystal-hero.jpg" download>
+                    <span class="dl-no mono">P2</span>
+                    <span class="dl-name"><b>晶生 · 主视觉</b><em>CHRYSALIS — HERO</em></span>
+                    <span class="dl-file mono">crystal-hero.jpg · <i data-file-size="renders/crystal-hero.jpg">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="renders/armillary-hero.jpg" hidden>
+                  <a data-asset-href="renders/armillary-hero.jpg" download>
+                    <span class="dl-no mono">P3</span>
+                    <span class="dl-name"><b>浑天 · 主视觉</b><em>THE ARMILLARY — HERO</em></span>
+                    <span class="dl-file mono">armillary-hero.jpg · <i data-file-size="renders/armillary-hero.jpg">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="renders/terraces-hero.jpg" hidden>
+                  <a data-asset-href="renders/terraces-hero.jpg" download>
+                    <span class="dl-no mono">P4</span>
+                    <span class="dl-name"><b>云田 · 主视觉</b><em>CLOUD TERRACES — HERO</em></span>
+                    <span class="dl-file mono">terraces-hero.jpg · <i data-file-size="renders/terraces-hero.jpg">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+                <li data-if-present="renders/terraces-detail.jpg" hidden>
+                  <a data-asset-href="renders/terraces-detail.jpg" download>
+                    <span class="dl-no mono">P5</span>
+                    <span class="dl-name"><b>云田 · 局部</b><em>CLOUD TERRACES — DETAIL</em></span>
+                    <span class="dl-file mono">terraces-detail.jpg · <i data-file-size="renders/terraces-detail.jpg">—</i></span>
+                    <span class="dl-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              </ul>
+              <p class="dl-empty" data-if-group-empty>图版整理中 <em>PLATES BEING PREPARED</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="colophon">
+          <p class="eyebrow reveal"><i>版权页</i><span>COLOPHON</span></p>
+          <dl class="colophon__grid">
+            <div class="reveal"><dt>构想 · 艺术指导 <em>CONCEPT &amp; ART DIRECTION</em></dt><dd>天工工坊 <em>TIANGONG</em></dd></div>
+            <div class="reveal"><dt>程序化场景 <em>PROCEDURAL SCENES</em></dt><dd>悬星台、浑天与云田，以 Blender 4.3 的 Python 脚本从零生成。<em>Built from scratch with Blender 4.3 · Python.</em></dd></div>
+            <div class="reveal"><dt>实时图形 <em>REAL-TIME GRAPHICS</em></dt><dd>GLSL ES 3.0 光线步进、Three.js r170 PBR 与 WebGL2。<em>Raymarching, PBR &amp; WebGL2.</em></dd></div>
+            <div class="reveal"><dt>影像 · 声音 <em>FILM &amp; SOUND</em></dt><dd>ffmpeg 剪辑；配乐与声景由程序合成。<em>Edited with ffmpeg; score synthesised in code.</em></dd></div>
+            <div class="reveal"><dt>字体 <em>TYPEFACES</em></dt><dd>思源宋体 Noto Serif SC（子集）· Cormorant Garamond · IBM Plex Mono</dd></div>
+            <div class="reveal"><dt>版本 <em>EDITION</em></dt><dd>第一卷 · 数字版 · 无限期展出。<em>Vol. I · Digital edition · On view indefinitely.</em></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer class="site-footer" aria-label="页脚">
+    <div class="container">
+      <div class="site-footer__top">
+        <span class="seal seal--lg" aria-hidden="true"><span>天</span><span>工</span></span>
+        <p class="site-footer__tagline">以代码为刻刀，以光为颜料。</p>
+        <p class="site-footer__tagline-en"><em>Code as chisel. Light as pigment.</em></p>
+      </div>
+      <p class="site-footer__mark" aria-hidden="true">TIANGONG</p>
+      <div class="site-footer__bottom">
+        <p class="mono">© MMXXVI 天工 · 造物图志 <em>ATLAS OF PROCEDURAL WORLDS</em></p>
+        <p class="mono">所有图版、模型与影片均由程序生成。 <em>EVERY PLATE, MESH &amp; FRAME WAS GENERATED PROCEDURALLY.</em></p>
+        <a class="site-footer__top-link" href="#hero"><span>返回卷首</span><em>BACK TO TOP</em><i aria-hidden="true">↑</i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════ LIGHTBOX ═══════════════════════════ -->
+  <dialog class="lightbox" id="lightbox" aria-label="图版放大查看">
+    <div class="lightbox__stage">
+      <button class="lightbox__close" type="button" data-lb-close aria-label="关闭放大视图">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="上一张">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="下一张">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lb-img" alt="">
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__title" id="lb-title"></span>
+          <span class="lightbox__meta" id="lb-meta"></span>
+          <span class="lightbox__count mono" id="lb-count"></span>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

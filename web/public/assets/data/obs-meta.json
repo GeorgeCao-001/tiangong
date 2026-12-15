@@ -1,0 +1,162 @@
+{
+  "chapter": "01",
+  "title": "悬星台 — The Hanging Observatory",
+  "title_en": "THE HANGING OBSERVATORY",
+  "title_cn": "悬星台",
+  "tagline_cn": "在云海之上，为星辰造一座居所。",
+  "tagline_en": "Above the sea of clouds, a dwelling built for the stars.",
+  "renderer": "Blender 4.3.2 Cycles (CPU, path tracing)",
+  "samples": 60,
+  "max_samples": 60,
+  "adaptive_sampling": true,
+  "adaptive_min_samples": 8,
+  "bounces": {
+    "max": 6,
+    "diffuse": 2,
+    "glossy": 3,
+    "transmission": 4,
+    "volume": 1
+  },
+  "clamp_indirect": 3.0,
+  "adaptive_threshold": 0.02,
+  "denoiser": "OpenImageDenoise",
+  "view_transform": "AgX — Medium High Contrast",
+  "resolution": [
+    2400,
+    1600
+  ],
+  "pass_resolution": [
+    1440,
+    960
+  ],
+  "render_seconds_hero": 455.5,
+  "pass_seconds": 60.8,
+  "build_seconds": 7.6,
+  "object_count": 64,
+  "mesh_objects": 47,
+  "vertices": 259985,
+  "triangles": 496418,
+  "materials": 37,
+  "lights": 16,
+  "camera": {
+    "location": [
+      -5.0,
+      -40.0,
+      -0.6
+    ],
+    "target": [
+      -5.0,
+      0.0,
+      4.17
+    ],
+    "lens_mm": 28.0,
+    "sensor_mm": 36.0,
+    "aspect": "3:2"
+  },
+  "palette": {
+    "sandstone": "#CDB38A",
+    "copper_patina": "#3F7C74",
+    "warm_amber": "#F2B36B",
+    "window_glow": "#FFD9A0",
+    "dusty_rose": "#D98A6A",
+    "indigo": "#1D2A44",
+    "gold": "#E0B060"
+  },
+  "credits": {
+    "art_direction": "TIANGONG · 天工 — Chapter 01 environment team",
+    "procedural_modeling_and_lookdev": "scenes/observatory/build_scene.py (Blender Python)",
+    "finishing": "tools/post.py (bloom, vignette, grain) + tools/atlas_kit.py"
+  },
+  "description_cn": "云海之上的浮空岩岛，一座由石拱、铜绿穹顶、黄铜望远镜与环轨组成的观星台在晨光中醒来。石阶长桥自前景悬崖攀升而上，提灯的旅人拾级而行，瀑布自岛缘坠入云中，巨月低悬于穹顶之后——全部几何、材质与光线均由 Blender Python 程序化生成并经 Cycles 路径追踪。",
+  "description_en": "A floating rock island above a sea of clouds at dawn: an observatory of stone arcades, a verdigris copper dome, a brass telescope and armillary rings. A stair-bridge climbs from the foreground cliff, a lantern-bearing traveler climbs the gate stairs, a waterfall spills into the mist and a soft full moon hangs behind the dome. Every form, material and light is generated procedurally in Blender Python and path-traced with Cycles.",
+  "procedural_counts": {
+    "rotunda_columns": 16,
+    "belvedere_columns": 12,
+    "pavilion_columns": 8,
+    "arches": 41,
+    "windows": 44,
+    "lanterns": 29,
+    "trees": 25,
+    "cloud_puffs": 788,
+    "cloud_mist_puffs": 10,
+    "mist_drift_layers": 21,
+    "dome_ribs": 16,
+    "banners": 6,
+    "astrolabe_dials": 1,
+    "rotunda_buttresses": 4,
+    "bridge_arches": 4,
+    "islets": 3,
+    "armillary_rings": 6,
+    "armillary_beads": 36,
+    "bridge_steps": 18,
+    "waterfall_ribbons": 8
+  },
+  "passes": [
+    "clay",
+    "wire",
+    "normal"
+  ],
+  "files": {
+    "hero": "renders/obs-hero.png",
+    "hero_web": "web/public/assets/renders/obs-hero.jpg",
+    "hero_raw": "renders/raw/obs-hero-raw.png",
+    "clay": "renders/obs-clay.png",
+    "clay_web": "web/public/assets/renders/obs-clay.jpg",
+    "wire": "renders/obs-wire.png",
+    "wire_web": "web/public/assets/renders/obs-wire.jpg",
+    "normal": "renders/obs-normal.png",
+    "normal_web": "web/public/assets/renders/obs-normal.jpg",
+    "detail": "renders/obs-detail.png",
+    "detail_web": "web/public/assets/renders/obs-detail.jpg",
+    "raw_passes": "renders/raw/obs-{clay,wire,normal}-raw.png",
+    "scene_script": "scenes/observatory/build_scene.py",
+    "finalize_script": "scenes/observatory/finalize.py",
+    "blend": "scenes/observatory/observatory.blend",
+    "meta": "renders/obs-meta.json"
+  },
+  "pass_samples": {
+    "clay": 32,
+    "wire": 10,
+    "normal": 6,
+    "resolution": [
+      1440,
+      960
+    ]
+  },
+  "post": {
+    "tool": "tools/post.py",
+    "kind": "art",
+    "bloom": 0.13,
+    "bloom_threshold": 0.7,
+    "vignette": 0.2,
+    "grain": 0.015,
+    "contrast": 1.04,
+    "saturation": 1.08,
+    "sharpen": 0.35,
+    "web_width": 1920
+  },
+  "reproduce": [
+    "./tools/blender.sh -b --factory-startup -P scenes/observatory/build_scene.py -- mode=final",
+    ".venv/bin/python scenes/observatory/finalize.py"
+  ],
+  "software": {
+    "blender": "4.3.2",
+    "cycles": "CPU + OpenImageDenoise",
+    "agx_look": "AgX - Medium High Contrast",
+    "python": "3.x (Blender embedded)",
+    "post": "tools/post.py (Pillow + NumPy)"
+  },
+  "notes": "Lean final: 60 max samples, adaptive threshold 0.02, min 8 samples, max_bounces 6, clamp indirect 3.0; hero raw rendered in 455.5 s, passes in 60.8 s. Clouds are art-directed emission materials for camera rays (non-camera rays see dark matte so they do not wash out the architecture lighting); horizon haze is a low-density Principled Volume box hidden from passes. Moon/comet/birds/clouds/mist/haze are pass_hide=True so clay/wire/normal passes show the island and architecture only.",
+  "_normalized": {
+    "triangles": 496418,
+    "objects": 64,
+    "samples": 60,
+    "render_seconds": 455.5,
+    "resolution": [
+      2400,
+      1600
+    ],
+    "renderer": "Blender 4.3.2 Cycles (CPU, path tracing)",
+    "materials": 37
+  }
+}

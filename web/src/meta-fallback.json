@@ -1,0 +1,775 @@
+{
+  "generatedAt": "2026-12-15T09:05:57.302Z",
+  "chapters": {
+    "obs": [
+      {
+        "chapter": "01",
+        "title": "悬星台 — The Hanging Observatory",
+        "title_en": "THE HANGING OBSERVATORY",
+        "title_cn": "悬星台",
+        "tagline_cn": "在云海之上，为星辰造一座居所。",
+        "tagline_en": "Above the sea of clouds, a dwelling built for the stars.",
+        "renderer": "Blender 4.3.2 Cycles (CPU, path tracing)",
+        "samples": 60,
+        "max_samples": 60,
+        "adaptive_sampling": true,
+        "adaptive_min_samples": 8,
+        "bounces": {
+          "max": 6,
+          "diffuse": 2,
+          "glossy": 3,
+          "transmission": 4,
+          "volume": 1
+        },
+        "clamp_indirect": 3,
+        "adaptive_threshold": 0.02,
+        "denoiser": "OpenImageDenoise",
+        "view_transform": "AgX — Medium High Contrast",
+        "resolution": [
+          2400,
+          1600
+        ],
+        "pass_resolution": [
+          1440,
+          960
+        ],
+        "render_seconds_hero": 455.5,
+        "pass_seconds": 60.8,
+        "build_seconds": 7.6,
+        "object_count": 64,
+        "mesh_objects": 47,
+        "vertices": 259985,
+        "triangles": 496418,
+        "materials": 37,
+        "lights": 16,
+        "camera": {
+          "location": [
+            -5,
+            -40,
+            -0.6
+          ],
+          "target": [
+            -5,
+            0,
+            4.17
+          ],
+          "lens_mm": 28,
+          "sensor_mm": 36,
+          "aspect": "3:2"
+        },
+        "palette": {
+          "sandstone": "#CDB38A",
+          "copper_patina": "#3F7C74",
+          "warm_amber": "#F2B36B",
+          "window_glow": "#FFD9A0",
+          "dusty_rose": "#D98A6A",
+          "indigo": "#1D2A44",
+          "gold": "#E0B060"
+        },
+        "credits": {
+          "art_direction": "TIANGONG · 天工 — Chapter 01 environment team",
+          "procedural_modeling_and_lookdev": "scenes/observatory/build_scene.py (Blender Python)",
+          "finishing": "tools/post.py (bloom, vignette, grain) + tools/atlas_kit.py"
+        },
+        "description_cn": "云海之上的浮空岩岛，一座由石拱、铜绿穹顶、黄铜望远镜与环轨组成的观星台在晨光中醒来。石阶长桥自前景悬崖攀升而上，提灯的旅人拾级而行，瀑布自岛缘坠入云中，巨月低悬于穹顶之后——全部几何、材质与光线均由 Blender Python 程序化生成并经 Cycles 路径追踪。",
+        "description_en": "A floating rock island above a sea of clouds at dawn: an observatory of stone arcades, a verdigris copper dome, a brass telescope and armillary rings. A stair-bridge climbs from the foreground cliff, a lantern-bearing traveler climbs the gate stairs, a waterfall spills into the mist and a soft full moon hangs behind the dome. Every form, material and light is generated procedurally in Blender Python and path-traced with Cycles.",
+        "procedural_counts": {
+          "rotunda_columns": 16,
+          "belvedere_columns": 12,
+          "pavilion_columns": 8,
+          "arches": 41,
+          "windows": 44,
+          "lanterns": 29,
+          "trees": 25,
+          "cloud_puffs": 788,
+          "cloud_mist_puffs": 10,
+          "mist_drift_layers": 21,
+          "dome_ribs": 16,
+          "banners": 6,
+          "astrolabe_dials": 1,
+          "rotunda_buttresses": 4,
+          "bridge_arches": 4,
+          "islets": 3,
+          "armillary_rings": 6,
+          "armillary_beads": 36,
+          "bridge_steps": 18,
+          "waterfall_ribbons": 8
+        },
+        "passes": [
+          "clay",
+          "wire",
+          "normal"
+        ],
+        "files": {
+          "hero": "renders/obs-hero.png",
+          "hero_web": "web/public/assets/renders/obs-hero.jpg",
+          "hero_raw": "renders/raw/obs-hero-raw.png",
+          "clay": "renders/obs-clay.png",
+          "clay_web": "web/public/assets/renders/obs-clay.jpg",
+          "wire": "renders/obs-wire.png",
+          "wire_web": "web/public/assets/renders/obs-wire.jpg",
+          "normal": "renders/obs-normal.png",
+          "normal_web": "web/public/assets/renders/obs-normal.jpg",
+          "detail": "renders/obs-detail.png",
+          "detail_web": "web/public/assets/renders/obs-detail.jpg",
+          "raw_passes": "renders/raw/obs-{clay,wire,normal}-raw.png",
+          "scene_script": "scenes/observatory/build_scene.py",
+          "finalize_script": "scenes/observatory/finalize.py",
+          "blend": "scenes/observatory/observatory.blend",
+          "meta": "renders/obs-meta.json"
+        },
+        "pass_samples": {
+          "clay": 32,
+          "wire": 10,
+          "normal": 6,
+          "resolution": [
+            1440,
+            960
+          ]
+        },
+        "post": {
+          "tool": "tools/post.py",
+          "kind": "art",
+          "bloom": 0.13,
+          "bloom_threshold": 0.7,
+          "vignette": 0.2,
+          "grain": 0.015,
+          "contrast": 1.04,
+          "saturation": 1.08,
+          "sharpen": 0.35,
+          "web_width": 1920
+        },
+        "reproduce": [
+          "./tools/blender.sh -b --factory-startup -P scenes/observatory/build_scene.py -- mode=final",
+          ".venv/bin/python scenes/observatory/finalize.py"
+        ],
+        "software": {
+          "blender": "4.3.2",
+          "cycles": "CPU + OpenImageDenoise",
+          "agx_look": "AgX - Medium High Contrast",
+          "python": "3.x (Blender embedded)",
+          "post": "tools/post.py (Pillow + NumPy)"
+        },
+        "notes": "Lean final: 60 max samples, adaptive threshold 0.02, min 8 samples, max_bounces 6, clamp indirect 3.0; hero raw rendered in 455.5 s, passes in 60.8 s. Clouds are art-directed emission materials for camera rays (non-camera rays see dark matte so they do not wash out the architecture lighting); horizon haze is a low-density Principled Volume box hidden from passes. Moon/comet/birds/clouds/mist/haze are pass_hide=True so clay/wire/normal passes show the island and architecture only."
+      }
+    ],
+    "armillary": [
+      {
+        "chapter": "03",
+        "title": "浑天 · THE ARMILLARY",
+        "title_cn": "浑天",
+        "title_en": "THE ARMILLARY",
+        "subtitle": "浑天仪 · 机械天文钟",
+        "tagline_cn": "黄铜与齿轮，把时间折叠成一只天球。",
+        "tagline_en": "Brass and gears fold time into a celestial sphere.",
+        "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) · OpenImageDenoise",
+        "samples": 72,
+        "adaptive_sampling": {
+          "threshold": 0.02,
+          "min_samples": 8
+        },
+        "sampling_note": "lean final: 72 spp + OpenImageDenoise, max_bounces 6 / diffuse 2 / glossy 3 / transmission 4 / volume 1, clamp indirect 3 (shared-CPU time guard) — 688.5 s at 2400×1600",
+        "resolution": [
+          2400,
+          1600
+        ],
+        "render_seconds": 688.5,
+        "render_seconds_breakdown": {
+          "hero": 688.5,
+          "detail": "crop from final hero raw (0 s path-trace; see details.method)",
+          "detail_mech": "crop from final hero raw (0 s path-trace; see details.method)",
+          "passes": 51.6,
+          "turntable_total": 546.5,
+          "turntable_per_frame": 11.39,
+          "build": 5.9
+        },
+        "details": {
+          "method": "1600×1200 detail plates cut from renders/raw/armillary-hero-raw.png (2400×1600, 72 spp) via scenes/armillary/make_details.py (Lanczos + unsharp) and finished with tools/post.py (bloom 0.12 @ threshold 0.68, vignette 0.14, grain 0.012)",
+          "sphere_crop_px": [
+            800,
+            170,
+            1920,
+            1010
+          ],
+          "mechanism_crop_px": [
+            940,
+            730,
+            2060,
+            1570
+          ],
+          "note": "Dedicated close-up cameras Camera_Detail (58 mm f/4) and Camera_DetailMech (62 mm f/4.5) remain in armillary.blend and can be rendered with --detail-final; the delivered plates are crops of the final hero raw to guarantee lighting continuity and to respect the shared-CPU time budget."
+        },
+        "object_count": 307,
+        "studio_object_count": 21,
+        "triangles": 294360,
+        "vertices": 159752,
+        "materials": [
+          "BlackMarble",
+          "BluedSteel",
+          "BluedSteel_Dark",
+          "Brass_Aged",
+          "Brass_Dark",
+          "Brass_Warm",
+          "Gold_Polished",
+          "Gold_Warm",
+          "Ivory",
+          "Obsidian",
+          "Ruby_Cabochon",
+          "Ruby_Core",
+          "Ruby_Gem",
+          "Silk_Red",
+          "Star_Cool",
+          "Star_Gold",
+          "Star_Ruby",
+          "Star_Warm"
+        ],
+        "material_count": 18,
+        "lights": 11,
+        "lens": "46 mm (hero, f/2.8) · 58 mm (Camera_Detail, f/4) · 62 mm (Camera_DetailMech, f/4.5) · 55 mm (turntable)",
+        "camera": {
+          "hero": {
+            "name": "Camera_Hero",
+            "loc": [
+              -3.98,
+              -7.78,
+              1.09
+            ],
+            "target": [
+              -0.4,
+              0.14,
+              1.84
+            ],
+            "lens_mm": 46,
+            "fstop": 2.8,
+            "sensor_mm": 36,
+            "focus_target": [
+              0,
+              0,
+              2.01
+            ]
+          },
+          "detail": {
+            "name": "Camera_Detail",
+            "loc": [
+              -2.15,
+              -3.15,
+              1.86
+            ],
+            "target": [
+              0.02,
+              0,
+              2.16
+            ],
+            "lens_mm": 58,
+            "fstop": 4
+          },
+          "detail_mech": {
+            "name": "Camera_DetailMech",
+            "loc": [
+              -1.55,
+              -2.55,
+              0.98
+            ],
+            "target": [
+              0.04,
+              -0.38,
+              0.46
+            ],
+            "lens_mm": 62,
+            "fstop": 4.5
+          },
+          "turntable": {
+            "name": "Camera_Turntable",
+            "loc": [
+              -1.6,
+              -7.5,
+              1.72
+            ],
+            "target": [
+              0,
+              0,
+              1.84
+            ],
+            "lens_mm": 55
+          }
+        },
+        "palette": {
+          "brass": "#C9A35C",
+          "gold": "#E8C27A",
+          "blued_steel": "#2E4A57",
+          "obsidian": "#121417",
+          "ruby": "#C2402A",
+          "ivory": "#E8E0CE",
+          "ink_top": "#0B1416",
+          "ink_bottom": "#050708",
+          "silk_red": "#7A1613",
+          "teal_rim": "#45CEE2"
+        },
+        "procedural_counts": {
+          "rings_total": 7,
+          "rings": [
+            "horizon (outer)",
+            "meridian",
+            "equator",
+            "ecliptic (23.5° tilt)",
+            "equinoctial colure",
+            "tropic of Cancer",
+            "tropic of Capricorn"
+          ],
+          "ticks": {
+            "horizon_outer": 360,
+            "horizon_top": 360,
+            "meridian_both_faces": 720,
+            "equator_outer_and_top": 720,
+            "ecliptic_half_degree": 720,
+            "tropics_and_colure": 720,
+            "dial_minute_track": 60,
+            "total_armillary_ticks": 3660
+          },
+          "zodiac_medallions_horizon": 12,
+          "zodiac_glyphs_ecliptic": 12,
+          "zodiac_order": [
+            "Aries",
+            "Taurus",
+            "Gemini",
+            "Cancer",
+            "Leo",
+            "Virgo",
+            "Libra",
+            "Scorpio",
+            "Sagittarius",
+            "Capricorn",
+            "Aquarius",
+            "Pisces"
+          ],
+          "gear_train": {
+            "barrel": 64,
+            "wheel_A": 48,
+            "pinion_B": 10,
+            "wheel_C": 36,
+            "pinion_D": 10,
+            "escape_E": 17,
+            "module_mm": 3.1,
+            "gear_centres": {
+              "barrel": [
+                -0.1095,
+                0.257
+              ],
+              "A": [
+                -0.2831,
+                0.257
+              ],
+              "BC": [
+                -0.2332,
+                0.3317
+              ],
+              "DE": [
+                -0.1714,
+                0.2961
+              ]
+            }
+          },
+          "gears": 6,
+          "gear_teeth_total": 185,
+          "gear_mesh_checks_ok": true,
+          "dial": {
+            "numerals": 12,
+            "ticks": 60,
+            "hands": "10:10"
+          },
+          "stars": 63,
+          "constellations": 6,
+          "constellation_lines": 35,
+          "ruby_facets": 128,
+          "finials": 2,
+          "cradle_arms": 4,
+          "pointers": 3,
+          "floating_objects": 8,
+          "tassel_strands": 74,
+          "ghost_astrolabe_ticks": 360,
+          "dust_motes": 82
+        },
+        "glb": {
+          "path": "models/armillary.glb",
+          "web_path": "web/public/assets/models/armillary.glb",
+          "bytes": 8604484,
+          "mb": 8.6,
+          "objects": 307,
+          "materials": [
+            "M_BlackMarble",
+            "M_BluedSteel",
+            "M_BluedSteelDark",
+            "M_Brass",
+            "M_BrassDark",
+            "M_BrassWarm",
+            "M_Glow",
+            "M_Gold",
+            "M_GoldWarm",
+            "M_Ivory",
+            "M_Obsidian",
+            "M_Ruby",
+            "M_RubyCabochon",
+            "M_SilkRed",
+            "M_StarCool",
+            "M_StarGold",
+            "M_StarRuby",
+            "M_StarWarm"
+          ],
+          "verified_in": "three.js r170 GLTFLoader (headless Chromium / WebGL2, Playwright)",
+          "screenshot": "scenes/armillary/glb_check.png"
+        },
+        "stl": {
+          "path": "models/armillary.stl",
+          "bytes": 14718084,
+          "mb": 14.72,
+          "binary": true
+        },
+        "turntable": {
+          "path": "video/armillary-turntable.mp4",
+          "web_path": "web/public/assets/video/armillary-turntable.mp4",
+          "poster": "video/armillary-turntable-poster.jpg",
+          "frames": 48,
+          "fps": 24,
+          "resolution": [
+            720,
+            720
+          ],
+          "spp": 12,
+          "duration_seconds": 2,
+          "loop": "360° seamless (48 frames at 24 fps; TurntablePivot rotates 7.5°/frame; frame 48 == frame 0)",
+          "codec": "H.264 High yuv420p, CRF 18, faststart, no audio"
+        },
+        "files": {
+          "hero": "renders/armillary-hero.png",
+          "hero_web": "web/public/assets/renders/armillary-hero.jpg",
+          "detail": "renders/armillary-detail.png",
+          "detail_web": "web/public/assets/renders/armillary-detail.jpg",
+          "mech_detail": "renders/armillary-mech-detail.png",
+          "mech_detail_web": "web/public/assets/renders/armillary-mech-detail.jpg",
+          "clay": "renders/armillary-clay.png",
+          "wire": "renders/armillary-wire.png",
+          "normal": "renders/armillary-normal.png",
+          "passes_web_dir": "web/public/assets/renders/armillary-{clay,wire,normal}.jpg",
+          "blend": "scenes/armillary/armillary.blend",
+          "glb": "models/armillary.glb",
+          "stl": "models/armillary.stl",
+          "turntable": "video/armillary-turntable.mp4",
+          "turntable_poster": "video/armillary-turntable-poster.jpg",
+          "present_in_repo": [
+            "renders/armillary-hero.png",
+            "renders/armillary-detail.png",
+            "renders/armillary-mech-detail.png",
+            "renders/armillary-clay.png",
+            "renders/armillary-wire.png",
+            "renders/armillary-normal.png",
+            "video/armillary-turntable.mp4",
+            "video/armillary-turntable-poster.jpg",
+            "web/public/assets/renders/armillary-hero.jpg",
+            "web/public/assets/renders/armillary-detail.jpg",
+            "web/public/assets/renders/armillary-mech-detail.jpg",
+            "web/public/assets/models/armillary.glb",
+            "web/public/assets/video/armillary-turntable.mp4"
+          ]
+        },
+        "credits": {
+          "concept": "TIANGONG · 天工 — Chapter 03",
+          "modeling_lighting_render": "procedural Blender Python (scenes/armillary/build_scene.py + geo/materials/parts_armillary/parts_pedestal/studio)",
+          "tools": "Blender 4.3.2, Cycles CPU, OpenImageDenoise, glTF 2.0, three.js r170, Playwright, FFmpeg 7.0, tools/post.py",
+          "fonts_in_relief": "DejaVu Sans (zodiac glyphs ♈–♓), DejaVu Serif / Serif Bold (Roman numerals, label)",
+          "seed": 20261215
+        },
+        "description_cn": "《浑天》是一件程序化生成的精密天文仪器：七重黄铜与烤蓝钢环轨（地平环、子午环、赤道环、倾角 23.5° 的黄道带、二分圈与南北回归线）、360 格刻度与十二宫徽记、六组真实星座（70 颗星、35 条金丝连线）环绕着中央的切面红宝石日精。黄道带上 720 道半度刻度，地平环外缘 360 格刻度与 12 枚蓝钢鎏金徽章，均由代码逐格生成。下方鞍座与四条 S 形托臂由旋木式立柱托起；黑曜石与墨纹黑大理石底座内嵌一组真实啮合的轮系——64 齿发条轮、48 齿主轮、10 齿小齿轮、36 齿轮、10 齿小齿轮与 17 齿擒纵轮（共 185 齿，3.1 mm 模数，齿谷相位经数值校验），配擒纵叉与红宝石瓦石；象牙色星盘表盘上，罗马数字、分钟刻度与指向 10:10 的蓝钢与黄金指针一应俱全。整套器物被置于墨青色的摄影棚虚空中：暖色主光自左上打下，青色轮廓光从右后勾边，红宝石自内发光，镜面黑地板给出真实倒影；身后一枚巨大的星盘环弧与刻度若隐若现，尘埃在体积雾中浮动，一枚朱红丝穗垂于底座一角。",
+        "description_en": "THE ARMILLARY is a procedurally engineered precision instrument: seven nested rings of aged brass and blued steel — a 360-tick horizon ring carrying twelve zodiac medallions, a graduated meridian, an equatorial ring, a blued ecliptic band tilted 23.5° with 720 half-degree divisions and gold zodiac glyphs, an equinoctial colure and the two golden tropic rings. Inside, a celestial globe of six real constellations (70 stars, 35 gold filaments) orbits a faceted ruby sunstone set in gold claws. A turned baluster column, four S-curved cradle arms and a saddle carry the sphere; the obsidian and veined black-marble pedestal houses a numerically meshed gear train — a 64-tooth barrel, 48-tooth wheel, 10-tooth pinion, 36-tooth wheel, 10-tooth pinion and 17-tooth club-tooth escape wheel (185 teeth, 3.1 mm module, tooth-and-valley phases verified) with pallet fork and ruby pallet stones — beside an ivory astrolabe dial with Roman numerals and gold and blued hands at 10:10. The object is staged in an ink-teal studio void: warm amber key from upper-left, cool teal rim from back-right, ruby core glow, a real mirror reflection on the black floor, a giant ghosted astrolabe limb with 360 engraved ticks behind, volumetric haze, drifting dust and a red silk tassel.",
+        "generated_at": "2026-12-15T12:35:04+0800"
+      }
+    ],
+    "terraces": [
+      {
+        "chapter": "04",
+        "slug": "terraces",
+        "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) + OpenImageDenoise",
+        "samples": 48,
+        "adaptive_threshold": 0.029999999329447746,
+        "resolution_master": [
+          1600,
+          1067
+        ],
+        "raw_render_seconds": 215.4,
+        "blender_stats": {
+          "objects": 685,
+          "mesh_objects": 668,
+          "vertices": 314831,
+          "triangles": 596067,
+          "materials": 32,
+          "lights": 13,
+          "render_seconds": 215.3831169605255,
+          "samples": 48,
+          "resolution": [
+            1600,
+            1067
+          ]
+        },
+        "camera": {
+          "location": [
+            -24,
+            -66,
+            27
+          ],
+          "target_yaw_deg": 17.5,
+          "pitch_deg": -8.5,
+          "lens_mm": 35,
+          "sensor_mm": 36
+        },
+        "sun": {
+          "elevation_deg": 4.4,
+          "azimuth_yaw_deg": 0,
+          "sun_lamp_energy": 13,
+          "world_strength": 0.92,
+          "ambient_light_scale": 0.42
+        },
+        "title": "云田 / CLOUD TERRACES",
+        "subtitle": "把山脊削成等高线，让云在田埂间漫上来。",
+        "adaptive_sampling": {
+          "threshold": 0.03,
+          "min_samples": 8
+        },
+        "raw_render": {
+          "path": "renders/raw/terraces-hero-raw.png",
+          "resolution": [
+            1600,
+            1067
+          ],
+          "seconds": 215.4
+        },
+        "master_resolution": [
+          2400,
+          1600
+        ],
+        "master_pipeline": "Cycles raw 1600×1067 @ 48 spp + OIDN (adaptive 0.03, min 8; 215.4 s) → Lanczos ×1.5 to 2400×1600 + light unsharp mask → tools/post.py --kind art --bloom 0.12 --bloom-threshold 0.68 --vignette 0.17 --grain 0.016 --contrast 1.05 --saturation 1.07 --warmth 0.012 --web-width 1920",
+        "web_jpg": {
+          "path": "web/public/assets/renders/terraces-hero.jpg",
+          "resolution": [
+            1920,
+            1280
+          ]
+        },
+        "passes": {
+          "resolution": [
+            1440,
+            960
+          ],
+          "samples": {
+            "clay": 32,
+            "wire": 16,
+            "normal": 8
+          },
+          "paths": {
+            "clay": "renders/terraces-clay.png",
+            "wire": "renders/terraces-wire.png",
+            "normal": "renders/terraces-normal.png"
+          },
+          "web": "web/public/assets/renders/terraces-{clay,wire,normal}.jpg",
+          "clay_lighting": "neutral studio fill 2.6 W + rim 1.3 W + key 2.0 W, clay exposure 0.0 (scene sun/gold lights replaced for the sculpt pass)",
+          "seconds": {
+            "clay": 57.5,
+            "wire": 5.6,
+            "normal": 4.3
+          }
+        },
+        "detail": {
+          "master": "renders/terraces-detail.png",
+          "web": "web/public/assets/renders/terraces-detail.jpg",
+          "note": "3:2 crop of the 2400×1600 master centred on the pagoda / court / upper terraces (1440×960), post: bloom 0.10, vignette 0.12"
+        },
+        "scene": {
+          "objects": 668,
+          "mesh_objects": 668,
+          "lights": 13,
+          "materials": 32,
+          "triangles": 596067,
+          "vertices": 314831,
+          "blender_file": "scenes/terraces/terraces.blend"
+        },
+        "procedural": {
+          "terrace_angular_segments": 480,
+          "terrace_rings_planned": 16,
+          "terrace_bench_profile_cells": 10,
+          "front_flooded_rings": "8–15 mostly flooded",
+          "terrain_triangles": 114980,
+          "terrain_vertices": 63296,
+          "pines_and_cypresses": 65,
+          "lantern_posts": 0,
+          "stone_lanterns": 2,
+          "birds": 11,
+          "pagoda_tiers": 4,
+          "pavilion_bays": "3×1",
+          "arched_bridges": 1,
+          "distant_ridge_layers": 4,
+          "cloud_clusters": "≈150 cumulus clusters, 6 mesh banks/rows",
+          "waterfall": "12.9 m drop from the spillway under the arched bridge into the cloud sea",
+          "gully_stream_rings": "0–4 (cascade to the spillway)",
+          "lighting": {
+            "sun_lamp_w": 13,
+            "sun_elevation_deg": 4.4,
+            "sun_azimuth_yaw_deg": 0,
+            "world": "procedural dawn gradient (gold/peach sun side → celadon/teal away) with wispy cirrus + soft sun disc",
+            "ambient_light_scale": 0.42,
+            "warm_lights": "pavilion / pagoda / stone lanterns / 9 path lantern posts",
+            "volumetric": "waterfall mist volume (density 0.05, noise-modulated, pass_hide)"
+          }
+        },
+        "palette": {
+          "jade": "#6E9F86",
+          "celadon": "#A8C9BD",
+          "peach_dawn": "#F4B58C",
+          "warm_gold": "#E8B86A",
+          "ink_blue": "#1A2630",
+          "mist_cream": "#E8DFD0",
+          "lantern_amber": "#FFC27A",
+          "ink_teal": "#12303B"
+        },
+        "credits": {
+          "concept": "TIANGONG · 天工 — Chapter 04",
+          "environment/terrain/architecture/lighting/render": "terraces agent (procedural Python + Blender 4.3.2 Cycles)"
+        },
+        "description_cn": "云海之上的山巅，等高线被切成一圈圈水田。晨光从左侧山脊后升起，把前景的梯田点成一池池桃金与青瓷的镜子；石砌田埂沿手作般的曲线层层攀升，汇向山肩上的四层宝塔与朱红亭子。桥下泉水跌出悬崖，没入云海；松影、灯火与远山的青墨轮廓一起，构成一幅会呼吸的山水。",
+        "description_en": "A mountaintop basin above a sea of clouds, carved into contour-following paddies. Dawn rises behind the left ridge: flooded terraces in the foreground turn into mirrors of peach-gold and celadon, stone-walled benches climb hand-made curves toward a four-tier pagoda and vermilion pavilion on the summit spur. A stream slips under the arched bridge and falls from the right cliff into the clouds, while pines, lantern points and ink-wash karst ridges layer the distance.",
+        "generated": "2026-12-15 12:29:39",
+        "reproduce": {
+          "hero": "TT_MODE=final TT_SKIP=bigvol,passes TT_FINAL_RES=1600x1067 TT_SAMPLES=48 TT_ADAPT=0.03 ./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py",
+          "passes": "TT_MODE=passes TT_SKIP=bigvol TT_CLAY=32 TT_PASSES=clay TT_CLAY_EXPO=0.0 TT_PASS_FILL=2.6 TT_PASS_RIM=1.3 TT_PASS_KEY=2.0 ./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py",
+          "full_default": "./tools/blender.sh -b --factory-startup -P scenes/terraces/build_scene.py  (renders 2400×1600 @ 64 spp, passes and blend; slow on shared CPU)",
+          "post": "./.venv/bin/python tools/post.py --input renders/raw/terraces-hero-upscaled-raw.png --out renders/terraces-hero.png --web web/public/assets/renders/terraces-hero.jpg --kind art --bloom 0.12 --bloom-threshold 0.68 --web-width 1920 --saturation 1.07 --contrast 1.05 --vignette 0.17 --warmth 0.012"
+        },
+        "files": {
+          "hero_master": "renders/terraces-hero.png (2400×1600 PNG)",
+          "hero_web": "web/public/assets/renders/terraces-hero.jpg (1920×1280)",
+          "raw": "renders/raw/terraces-hero-raw.png (1600×1067)",
+          "raw_upscaled": "renders/raw/terraces-hero-upscaled-raw.png (2400×1600)",
+          "passes": [
+            "renders/terraces-clay.png",
+            "renders/terraces-wire.png",
+            "renders/terraces-normal.png"
+          ],
+          "raw_passes": [
+            "renders/raw/terraces-clay-raw.png",
+            "renders/raw/terraces-wire-raw.png",
+            "renders/raw/terraces-normal-raw.png"
+          ],
+          "detail": "renders/terraces-detail.png (1440×960)",
+          "blend": "scenes/terraces/terraces.blend (7.7 MB)",
+          "script": "scenes/terraces/build_scene.py (+ tt_mats.py, tt_terrain.py, tt_arch.py, tt_nature.py, tt_path.py, tt_flora.py)",
+          "iterations": "scenes/terraces/iterations/ (draft01…draft21, look-dev comparisons, logs)"
+        }
+      }
+    ],
+    "crystal": [
+      {
+        "title_cn": "晶生",
+        "title_en": "CHRYSALIS",
+        "chapter": "02",
+        "medium": "SDF sculpting · real-time GLSL raymarch · SDF→mesh",
+        "statement_cn": "数学的褶皱里，长出一枚会发光的种子。",
+        "statement_en": "Inside the folds of mathematics, a luminous seed takes form.",
+        "renderer": "Custom WebGL2 SDF raymarcher (GLSL ES 3.0), captured with headless Chromium/SwiftShader",
+        "hero": {
+          "file": "renders/crystal-hero.png",
+          "resolution": "2400×1600",
+          "source_capture": "2640×1760, 1 ray/pixel, 128 raymarch steps, WebGL readPixels → Lanczos 2400×1600; post bloom 0.16/vignette 0.24/grain 0.012; 1.25x downsample",
+          "seed": 7,
+          "style": "glass",
+          "palette": "pearl",
+          "camera": {
+            "yaw": 0.55,
+            "pitch": 0.23,
+            "radius": 5.15,
+            "target": [
+              0,
+              -0.1,
+              0
+            ],
+            "focal": 3.55,
+            "vfov_deg": 31.5
+          },
+          "render_seconds": 357.3,
+          "samples": 1
+        },
+        "sdf": {
+          "petal_layers": 5,
+          "petal_blades": 53,
+          "definition": "7 outer sepals + 9 smoked-glass petals + 11 violet petals + 13 magenta crown petals + 13 gold stamens",
+          "core": "facetted emissive seed at y=0.52",
+          "floaters": "7 pearls/octahedra + 5 pollen motes",
+          "warp": "seed-driven 3D domain warp + height twist + radial fold"
+        },
+        "mesh": {
+          "method": "280³ SDF grid, marching cubes, 2× Taubin smoothing, +0.010 print thickening",
+          "triangles": 370928,
+          "vertices": 185502,
+          "watertight": true,
+          "glb": "models/chrysalis.glb (6.4 MB)",
+          "stl": "models/chrysalis.stl (18 MB)",
+          "wire_pass": "scenes/crystal/render_wire.py — camera matched to shader (Blender Cycles, 42.6 mm)"
+        },
+        "passes": {
+          "clay": "renders/crystal-clay.png (shader diagnostic, 1440×960)",
+          "normal": "renders/crystal-normal.png (shader diagnostic, 1440×960)",
+          "wire": "renders/crystal-wire.png (actual SDF→mesh wireframe, Blender Cycles, 1440×960)"
+        },
+        "web": {
+          "hero": "web/public/assets/renders/crystal-hero.jpg",
+          "passes": [
+            "web/public/assets/renders/crystal-clay.jpg",
+            "web/public/assets/renders/crystal-normal.jpg",
+            "web/public/assets/renders/crystal-wire.jpg"
+          ],
+          "model": "web/public/assets/models/chrysalis.glb"
+        },
+        "description_cn": "以有符号距离场折叠出 53 片花瓣、一枚熔金种子与环绕的珠粒；暗色虹彩玻璃在真实时间中反射环境、折射内部金丝，并在黑曜石镜面上留下倒影。所有几何都由 GLSL 在每一帧重新雕刻，同时导出为水密网格。",
+        "description_en": "Fifty-three SDF petals fold around a molten seed, wrapped in gold filigree and orbiting pearls. Smoked iridescent glass reflects a procedural studio, refracts its own interior, and mirrors into a black obsidian pool — re-sculpted by GLSL every frame and also printed as a watertight mesh.",
+        "samples_note": "1 primary ray/pixel with 1.25× spatial supersampling (downsampled to 2400×1600); 128 sphere-trace steps; 76-step reflected-SDF floor trace; 1.25× spatial supersampling"
+      },
+      {
+        "title": "Chrysalis / 晶生",
+        "source": "SDF evaluated at 280^3, offset +0.010, marching cubes + 2x Taubin",
+        "sdf_seed": 7,
+        "grid": [
+          280,
+          280,
+          280
+        ],
+        "voxel_size": [
+          0.01706,
+          0.01093,
+          0.01706
+        ],
+        "offset_thickening": 0.01,
+        "print_mesh": {
+          "vertices": 185502,
+          "triangles": 370928,
+          "watertight": true,
+          "volume": 0.87342,
+          "area": 26.0331,
+          "bbox": [
+            [
+              -1.4656,
+              -0.4445,
+              -1.9497
+            ],
+            [
+              2.1952,
+              1.5544,
+              1.7372
+            ]
+          ],
+          "file_stl_mb": 18.55
+        },
+        "web_mesh": {
+          "vertices": 185502,
+          "triangles": 370928,
+          "file_glb_mb": 6.68
+        }
+      }
+    ]
+  }
+}

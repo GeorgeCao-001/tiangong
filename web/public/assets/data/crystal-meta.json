@@ -1,0 +1,25 @@
+{
+  "title": "晶生 / CHRYSALIS",
+  "renderer": "GLSL ES 3.0 SDF raymarch · WebGL2",
+  "samples": 1,
+  "resolution": "2400×1600",
+  "triangles": 370928,
+  "objects": 68,
+  "materials": 8,
+  "render_seconds": 357.3,
+  "folds": 5,
+  "petals": 53,
+  "petal_blades": 53,
+  "steps": 128,
+  "vertices": 185502,
+  "grid": [
+    280,
+    280,
+    280
+  ],
+  "seed": 7,
+  "watertight": true,
+  "samples_label": "1 ray/px · 128 SDF steps",
+  "description_cn": "以有符号距离场折叠出 53 片花瓣、一枚熔金种子与环绕的珠粒；暗色虹彩玻璃在真实时间中反射环境、折射内部金丝，并在黑曜石镜面上留下倒影。所有几何都由 GLSL 在每一帧重新雕刻，同时导出为水密网格。",
+  "description_en": "Fifty-three SDF petals fold around a molten seed, wrapped in gold filigree and orbiting pearls. Smoked iridescent glass reflects a procedural studio, refracts its own interior, and mirrors into a black obsidian pool — re-sculpted by GLSL every frame and also printed as a watertight mesh."
+}

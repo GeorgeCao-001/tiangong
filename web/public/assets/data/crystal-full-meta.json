@@ -1,0 +1,142 @@
+{
+  "title_cn": "晶生",
+  "title_en": "CHRYSALIS",
+  "chapter": "02",
+  "renderer": "GLSL ES 3.0 SDF raymarch · WebGL2",
+  "renderer_full": "Custom WebGL2 SDF raymarcher (GLSL ES 3.0), captured with headless Chromium/SwiftShader",
+  "samples": 1,
+  "samples_label": "1 ray/px · 128 SDF steps",
+  "resolution": "2400×1600",
+  "triangles": 370928,
+  "objects": 68,
+  "materials": 8,
+  "render_seconds": 357.3,
+  "folds": 5,
+  "petals": 53,
+  "steps": 128,
+  "camera": {
+    "yaw": 0.55,
+    "pitch": 0.23,
+    "radius": 5.15,
+    "target": [
+      0.0,
+      -0.1,
+      0.0
+    ],
+    "focal": 3.55,
+    "vfov_deg": 31.5
+  },
+  "mesh": {
+    "title": "Chrysalis / 晶生",
+    "source": "SDF evaluated at 280^3, offset +0.010, marching cubes + 2x Taubin",
+    "sdf_seed": 7,
+    "grid": [
+      280,
+      280,
+      280
+    ],
+    "voxel_size": [
+      0.01706,
+      0.01093,
+      0.01706
+    ],
+    "offset_thickening": 0.01,
+    "print_mesh": {
+      "vertices": 185502,
+      "triangles": 370928,
+      "watertight": true,
+      "volume": 0.87342,
+      "area": 26.0331,
+      "bbox": [
+        [
+          -1.4656,
+          -0.4445,
+          -1.9497
+        ],
+        [
+          2.1952,
+          1.5544,
+          1.7372
+        ]
+      ],
+      "file_stl_mb": 18.55
+    },
+    "web_mesh": {
+      "vertices": 185502,
+      "triangles": 370928,
+      "file_glb_mb": 6.68
+    }
+  },
+  "vertices": 185502,
+  "grid": [
+    280,
+    280,
+    280
+  ],
+  "seed": 7,
+  "source": {
+    "title_cn": "晶生",
+    "title_en": "CHRYSALIS",
+    "chapter": "02",
+    "medium": "SDF sculpting · real-time GLSL raymarch · SDF→mesh",
+    "statement_cn": "数学的褶皱里，长出一枚会发光的种子。",
+    "statement_en": "Inside the folds of mathematics, a luminous seed takes form.",
+    "renderer": "Custom WebGL2 SDF raymarcher (GLSL ES 3.0), captured with headless Chromium/SwiftShader",
+    "hero": {
+      "file": "renders/crystal-hero.png",
+      "resolution": "2400×1600",
+      "source_capture": "2640×1760, 1 ray/pixel, 128 raymarch steps, WebGL readPixels → Lanczos 2400×1600; post bloom 0.16/vignette 0.24/grain 0.012; 1.25x downsample",
+      "seed": 7,
+      "style": "glass",
+      "palette": "pearl",
+      "camera": {
+        "yaw": 0.55,
+        "pitch": 0.23,
+        "radius": 5.15,
+        "target": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "focal": 3.55,
+        "vfov_deg": 31.5
+      },
+      "render_seconds": 357.3,
+      "samples": 1
+    },
+    "sdf": {
+      "petal_layers": 5,
+      "petal_blades": 53,
+      "definition": "7 outer sepals + 9 smoked-glass petals + 11 violet petals + 13 magenta crown petals + 13 gold stamens",
+      "core": "facetted emissive seed at y=0.52",
+      "floaters": "7 pearls/octahedra + 5 pollen motes",
+      "warp": "seed-driven 3D domain warp + height twist + radial fold"
+    },
+    "mesh": {
+      "method": "280³ SDF grid, marching cubes, 2× Taubin smoothing, +0.010 print thickening",
+      "triangles": 370928,
+      "vertices": 185502,
+      "watertight": true,
+      "glb": "models/chrysalis.glb (6.4 MB)",
+      "stl": "models/chrysalis.stl (18 MB)",
+      "wire_pass": "scenes/crystal/render_wire.py — camera matched to shader (Blender Cycles, 42.6 mm)"
+    },
+    "passes": {
+      "clay": "renders/crystal-clay.png (shader diagnostic, 1440×960)",
+      "normal": "renders/crystal-normal.png (shader diagnostic, 1440×960)",
+      "wire": "renders/crystal-wire.png (actual SDF→mesh wireframe, Blender Cycles, 1440×960)"
+    },
+    "web": {
+      "hero": "web/public/assets/renders/crystal-hero.jpg",
+      "passes": [
+        "web/public/assets/renders/crystal-clay.jpg",
+        "web/public/assets/renders/crystal-normal.jpg",
+        "web/public/assets/renders/crystal-wire.jpg"
+      ],
+      "model": "web/public/assets/models/chrysalis.glb"
+    },
+    "description_cn": "以有符号距离场折叠出 53 片花瓣、一枚熔金种子与环绕的珠粒；暗色虹彩玻璃在真实时间中反射环境、折射内部金丝，并在黑曜石镜面上留下倒影。所有几何都由 GLSL 在每一帧重新雕刻，同时导出为水密网格。",
+    "description_en": "Fifty-three SDF petals fold around a molten seed, wrapped in gold filigree and orbiting pearls. Smoked iridescent glass reflects a procedural studio, refracts its own interior, and mirrors into a black obsidian pool — re-sculpted by GLSL every frame and also printed as a watertight mesh.",
+    "samples_note": "1 primary ray/pixel with 1.25× spatial supersampling (downsampled to 2400×1600); 128 sphere-trace steps; 42-step internal refraction trace"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "obs": {
+    "triangles": 496418,
+    "objects": 64,
+    "samples": 60,
+    "render_seconds": 455.5,
+    "resolution": [
+      2400,
+      1600
+    ],
+    "renderer": "Blender 4.3.2 Cycles (CPU, path tracing)",
+    "materials": 37
+  },
+  "armillary": {
+    "triangles": 294360,
+    "objects": 307,
+    "samples": 72,
+    "render_seconds": 688.5,
+    "resolution": [
+      2400,
+      1600
+    ],
+    "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) · OpenImageDenoise",
+    "materials": 18
+  },
+  "terraces": {
+    "triangles": 596067,
+    "objects": 685,
+    "samples": 48,
+    "render_seconds": 215.3831169605255,
+    "resolution": "2400×1600",
+    "renderer": "Blender 4.3.2 · Cycles CPU · AgX (Medium High Contrast) + OpenImageDenoise",
+    "materials": 32
+  },
+  "crystal": {
+    "triangles": 370928,
+    "objects": 68,
+    "samples": 1,
+    "render_seconds": 357.3,
+    "resolution": "2400×1600",
+    "renderer": "GLSL ES 3.0 SDF raymarch · WebGL2",
+    "materials": 8,
+    "folds": 5,
+    "petals": 53,
+    "steps": 128
+  }
+}

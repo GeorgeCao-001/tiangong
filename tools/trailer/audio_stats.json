@@ -1,0 +1,73 @@
+{
+  "strings": {
+    "peak": 0.6468,
+    "rms_db": -20.1
+  },
+  "hi_strings": {
+    "peak": 0.2933,
+    "rms_db": -28.9
+  },
+  "piano": {
+    "peak": 0.6494,
+    "rms_db": -19.7
+  },
+  "bells": {
+    "peak": 0.2443,
+    "rms_db": -28.7
+  },
+  "arp": {
+    "peak": 0.741,
+    "rms_db": -23.0
+  },
+  "bass": {
+    "peak": 0.2184,
+    "rms_db": -23.3
+  },
+  "drums": {
+    "peak": 0.5658,
+    "rms_db": -23.7
+  },
+  "ticks": {
+    "peak": 0.6744,
+    "rms_db": -38.3
+  },
+  "fx": {
+    "peak": 0.7129,
+    "rms_db": -23.2
+  },
+  "gong": {
+    "peak": 0.798,
+    "rms_db": -26.5
+  },
+  "shimmer": {
+    "peak": 0.4499,
+    "rms_db": -29.4
+  },
+  "noise": {
+    "peak": 0.4198,
+    "rms_db": -32.7
+  },
+  "_wet": {
+    "peak": 1.5418,
+    "rms_db": -14.4
+  },
+  "_dry": {
+    "peak": 1.511,
+    "rms_db": -13.5
+  },
+  "_pre_normalize": {
+    "peak": 1.507,
+    "rms_db": -12.1
+  },
+  "_lufs": {
+    "integrated": -15.5,
+    "threshold": -25.7,
+    "true_peak": -2.3
+  },
+  "_final": {
+    "peak_dbfs": -2.29,
+    "rms_db": -17.91,
+    "duration_s": 54.0,
+    "sample_rate": 48000
+  }
+}

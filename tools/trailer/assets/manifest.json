@@ -1,0 +1,80 @@
+{
+  "generated": "2026-12-15 12:32:41",
+  "images": {
+    "obs": {
+      "file": "hero-obs.jpg",
+      "source": "renders/obs-hero.png",
+      "status": "FINAL",
+      "source_size": [
+        2400,
+        1600
+      ],
+      "mtime": "2026-12-15 12:30:14"
+    },
+    "crystal": {
+      "file": "hero-crystal.jpg",
+      "source": "renders/crystal-hero.png",
+      "status": "FINAL",
+      "source_size": [
+        2400,
+        1600
+      ],
+      "mtime": "2026-12-15 12:27:19"
+    },
+    "armillary": {
+      "file": "hero-armillary.jpg",
+      "source": "renders/armillary-hero.png",
+      "status": "FINAL",
+      "source_size": [
+        2400,
+        1600
+      ],
+      "mtime": "2026-12-15 12:30:34"
+    },
+    "terraces": {
+      "file": "hero-terraces.jpg",
+      "source": "renders/terraces-hero.png",
+      "status": "FINAL",
+      "source_size": [
+        2400,
+        1600
+      ],
+      "mtime": "2026-12-15 12:28:28"
+    }
+  },
+  "chapter_thumb": {
+    "obs": "thumb-obs.jpg",
+    "crystal": "thumb-crystal.jpg",
+    "armillary": "thumb-armillary.jpg",
+    "terraces": "thumb-terraces.jpg"
+  },
+  "turntable": {
+    "available": true,
+    "source": "video/armillary-turntable.mp4",
+    "fps": 24,
+    "frames": 48,
+    "runtime_s": 2.0,
+    "source_fps": 24.0,
+    "source_size": [
+      720,
+      720
+    ]
+  },
+  "credits": {
+    "triangles": {
+      "obs": 496418,
+      "crystal": 370928,
+      "armillary": 294360,
+      "terraces": 596067
+    },
+    "sources": {
+      "obs": "renders/obs-meta.json",
+      "crystal": "renders/crystal-meta.json (mesh, derived from 280³ SDF)",
+      "armillary": "renders/armillary-meta.json (sculpture triangles)",
+      "terraces": "renders/terraces-meta.json"
+    },
+    "complete": true,
+    "total_triangles": 1757773,
+    "total_triangles_fmt": "1,757,773"
+  }
+}
